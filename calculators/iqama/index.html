@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة رسوم الإقامة والمرافقين | مستحقاتي</title>
+<meta name="description" content="المرجع السعودي لحساب مستحقات العمل والرواتب">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B6B3A;--green-dark:#084D2A;--navy:#0F2B46;--gold:#D9A62E;--bg:#FAF7F0;--ink:#1c2733}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Almarai',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+h1,h2,h3,.brand{font-family:'Almarai',sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2d6;z-index:10}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hrow{display:flex;align-items:center;gap:22px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:900;font-size:26px;color:var(--green-dark)}
+nav a{color:var(--navy);text-decoration:none;margin-inline-start:16px;font-weight:600}
+.lang{margin-inline-start:auto;border:1.5px solid var(--green);color:var(--green-dark);background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;cursor:pointer}
+.cta{background:var(--gold);color:#231a02;border:none;border-radius:999px;padding:8px 20px;font-weight:800;cursor:pointer}
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:56px 0 90px}
+.hero h1{font-size:44px;font-weight:900;margin:0 0 10px}
+.hero h1 .gold{color:var(--gold)}
+.hero p{max-width:640px;font-size:18px;opacity:.94}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:14px}
+.calc-card{background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(8,40,22,.28);padding:26px;margin-top:-64px;color:var(--ink)}
+.calc-card h2{margin-top:0;color:var(--green-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #d8d2c2;border-radius:10px;font:inherit;margin-top:4px;background:#fff}
+button.calc{background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+.result{margin-top:18px;border-top:2px dashed #e3ddcc;padding-top:14px;display:none}
+.result table{width:100%;border-collapse:collapse}
+.result td,.result th{padding:6px 4px;border-bottom:1px solid #eee7d3;text-align:start}
+.result .total{font-size:20px;font-weight:900;color:var(--green-dark)}
+section.block{padding:44px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;color:var(--navy)}
+.card a{color:var(--green-dark);font-weight:700}
+section.block a{color:var(--green-dark);font-weight:600}
+footer{background:var(--navy);color:#dfe7ee;padding:40px 0;margin-top:30px}
+footer a{color:#fff}
+.small{font-size:13px;opacity:.85}
+.flag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:8px;padding:2px 8px;font-size:12.5px}
+table.conf{width:100%;border-collapse:collapse;background:#fff}
+table.conf td,table.conf th{border:1px solid #e7e2d6;padding:8px 10px;text-align:start}
+.diag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:10px;padding:10px 14px;margin-top:8px}
+.ok{color:var(--green-dark);font-weight:800}
+.bad{color:#a33;font-weight:800}
+</style></head>
+<body><header><div class="wrap hrow">
+<span class="brand">مستحقاتي</span>
+<nav><a href="/calculators/">الحاسبات</a><a href="/guides/">شروحات الخدمات</a><a href="/salaries/">الرواتب</a><a href="/updates/">تحديثات النظام</a><a href="/about/">من نحن</a></nav>
+<button class="lang" type="button">English</button>
+<button class="cta" type="button" onclick="location.href='/calculators/end-of-service/'">ابدأ الحساب</button>
+</div></header>
+<div class="wrap"><section class="block">
+<h1>حاسبة رسوم الإقامة والمرافقين</h1>
+<div class="calc-card" style="margin-top:0"><form onsubmit="return runIqama(event)">
+<h3>فاتورة التجديد السنوية</h3>
+<div class="grid">
+<div><label>عدد سنوات التجديد</label><input type="number" id="q-years" min="1" max="5" value="1"></div>
+<div><label>عدد المرافقين والتابعين</label><input type="number" id="q-deps" min="0" step="1" value="0"></div>
+<div><label>فئة المقابل المالي على العامل</label><select id="q-tier">
+<option value="over">أكثر من السعوديين (800 ر.س شهرياً)</option>
+<option value="under">لا يتجاوزون السعوديين (700 ر.س شهرياً)</option>
+<option value="exempt">منشأة صغيرة معفاة</option></select></div>
+</div>
+<button class="calc" type="submit">احسب الفاتورة</button>
+<div class="result" id="q-result"></div>
+</form>
+<form onsubmit="return runVisa(event)" style="margin-top:34px">
+<h3>رسوم تأشيرة الخروج والعودة</h3>
+<div class="grid">
+<div><label>نوع التأشيرة</label><select id="v-type">
+<option value="single">مفردة (سفرة واحدة)</option><option value="multiple">متعددة</option></select></div>
+<div><label>المدة الكلية (شهر)</label><input type="number" id="v-months" min="1" max="24" value="2"></div>
+<div><label>التمديد وأنت خارج المملكة؟</label><select id="v-outside">
+<option value="no">لا</option><option value="yes">نعم — رسم الشهر الإضافي يتضاعف</option></select></div>
+</div>
+<button class="calc" type="submit">احسب رسم التأشيرة</button>
+<div class="result" id="v-result"></div>
+</form></div>
+<h2>كيف حُسبت؟</h2>
+<p>رخصة العمل 100 ر.س سنوياً. المقابل المالي على العامل الوافد 700 ر.س شهرياً إن كان الوافدون لا يتجاوزون عدد السعوديين في المنشأة، و800 ر.س إن تجاوزوهم، وتُعفى المنشآت الصغيرة بشروطها. المقابل المالي على كل مرافق أو تابع 400 ر.س شهرياً منذ يوليو 2020 ويُستحصل مقدماً عن السنة كاملة عند إصدار الإقامة أو تجديدها، وهو غير مسترد.</p>
+<h2>أخطاء شائعة نصححها</h2>
+<p>لا توجد «فترة سماح 3 أشهر» لتجديد الإقامة في أي نص رسمي — التجديد بعد الانتهاء تترتب عليه الغرامة مباشرة: 500 ر.س أول مرة و1,000 ثاني مرة والإبعاد في الثالثة. ورسم الشهر الإضافي في تأشيرة الخروج والعودة يتضاعف إذا مُددت التأشيرة وأنت خارج المملكة.</p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026 · إصدار الخوارزمية: 0.1.0 · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات</a></p>
+</section></div>
+<script>
+/*
+ * محرك رسوم الإقامة والمرافقين — Mustahaqaty iqama fees engine
+ * Version: 0.1.0 (2026-12-02) — internal draft
+ *
+ * Figures from verification-pass-2 (official sources only):
+ * - Work permit fee: 100 SAR/year (HRSD decision 325 document).
+ * - Financial levy on the expat worker: 700 SAR/month when expats do not
+ *   outnumber Saudis, 800 SAR/month when they do (HRSD levy rules document;
+ *   the document's yearly table prints 9,100 for the 800 tier — an apparent
+ *   typo; 800 x 12 = 9,600 and its own quarterly table confirms 9,600).
+ *   Small-establishment exemption exists (<=9 workers incl. owner) — modelled
+ *   as the 'exempt' tier; eligibility details live in the guide text.
+ * - Dependents fee: 400 SAR/month per dependent since 1 Jul 2020, collected
+ *   annually in advance (4,800 SAR/year), non-refundable (Jawazat via SPA).
+ * - Exit/re-entry visa: single 200 SAR covering 2 months, +100 per extra
+ *   month; multiple 500 SAR covering 3 months, +200 per extra month. Extra
+ *   months DOUBLED when the visa is extended while outside the Kingdom
+ *   (200 single / 400 multiple per extra month).
+ * - Late iqama renewal fines: 500 first offence, 1,000 second, third is
+ *   deportation (Jawazat via SPA 2020 — partially verified).
+ *
+ * FLAGGED: the iqama issuance/renewal fee of 650 SAR is the widely applied
+ * figure but was NOT confirmed from an official amount-bearing source in
+ * pass 2 (Absher's service card names the fee without the amount). It is a
+ * parameter (IQAMA_FEE) marked verified:false — do not publish as confirmed
+ * until an official source with the amount is opened. Final-exit "free" and
+ * service-transfer fees (2000/4000/6000) are likewise unverified and are
+ * deliberately EXCLUDED from this engine.
+ */
+
+'use strict';
+
+var IQAMA_ENGINE_VERSION = '0.1.0';
+var IQAMA_FEE = { amount: 650, verified: false };
+var WORK_PERMIT_FEE_YEAR = 100;
+var LEVY_MONTHLY = { under: 700, over: 800, exempt: 0 };
+var DEPENDENT_FEE_MONTH = 400;
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+/*
+ * input = {
+ *   years: number (default 1),
+ *   dependents: number (default 0),
+ *   levyTier: 'under' | 'over' | 'exempt' (default 'over')
+ * }
+ */
+function calculateIqamaBill(input) {
+  var years = input.years || 1;
+  var dependents = input.dependents || 0;
+  var tier = input.levyTier || 'over';
+  if (LEVY_MONTHLY[tier] == null) throw new Error('unknown levy tier: ' + tier);
+
+  var lines = [];
+  function line(key, amount, verified) {
+    lines.push({ key: key, amount: round2(amount), verified: verified !== false });
+    return amount;
+  }
+  var total = 0;
+  total += line('iqama_fee', IQAMA_FEE.amount * years, IQAMA_FEE.verified);
+  total += line('work_permit', WORK_PERMIT_FEE_YEAR * years);
+  total += line('financial_levy', LEVY_MONTHLY[tier] * 12 * years);
+  if (dependents > 0) {
+    total += line('dependents_fee', DEPENDENT_FEE_MONTH * 12 * dependents * years);
+  }
+  return {
+    engineVersion: IQAMA_ENGINE_VERSION,
+    years: years,
+    dependents: dependents,
+    levyTier: tier,
+    lines: lines,
+    total: round2(total),
+    hasUnverifiedLines: lines.some(function (l) { return !l.verified; })
+  };
+}
+
+/*
+ * input = { type: 'single' | 'multiple', months: number, outsideKingdom: bool }
+ * months = total visa duration in months.
+ */
+function exitReentryFee(input) {
+  var months = input.months;
+  if (!months || months < 1) throw new Error('months must be >= 1');
+  var outside = !!input.outsideKingdom;
+  var base, covered, extraRate;
+  if (input.type === 'single') {
+    base = 200; covered = 2; extraRate = outside ? 200 : 100;
+  } else if (input.type === 'multiple') {
+    base = 500; covered = 3; extraRate = outside ? 400 : 200;
+  } else {
+    throw new Error('unknown visa type: ' + input.type);
+  }
+  var extraMonths = Math.max(0, months - covered);
+  return {
+    base: base,
+    coveredMonths: covered,
+    extraMonths: extraMonths,
+    extraRate: extraRate,
+    total: base + extraMonths * extraRate
+  };
+}
+
+/* Late iqama renewal fine by offence count: 1 -> 500, 2 -> 1000, 3+ -> deportation */
+function lateRenewalFine(offence) {
+  if (offence <= 1) return { amount: 500, consequence: 'fine' };
+  if (offence === 2) return { amount: 1000, consequence: 'fine' };
+  return { amount: null, consequence: 'deportation' };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    calculateIqamaBill: calculateIqamaBill,
+    exitReentryFee: exitReentryFee,
+    lateRenewalFine: lateRenewalFine,
+    IQAMA_ENGINE_VERSION: IQAMA_ENGINE_VERSION
+  };
+}
+
+var IQ_LABELS = {
+  iqama_fee: 'رسم إصدار/تجديد هوية مقيم',
+  work_permit: 'رسم رخصة العمل',
+  financial_levy: 'المقابل المالي على العامل الوافد',
+  dependents_fee: 'المقابل المالي على المرافقين (يُستحصل مقدماً عن السنة)'
+};
+function runIqama(ev) {
+  ev.preventDefault();
+  function v(id) { return document.getElementById(id); }
+  var r = calculateIqamaBill({ years: +v('q-years').value || 1, dependents: +v('q-deps').value || 0, levyTier: v('q-tier').value });
+  var rows = r.lines.map(function (l) {
+    return '<tr><td>' + IQ_LABELS[l.key] + (l.verified ? '' : ' <span class="flag">بانتظار توثيق رسمي بالمبلغ</span>') +
+      '</td><td>' + l.amount.toLocaleString('en-US') + ' ر.س</td></tr>';
+  }).join('');
+  var box = v('q-result');
+  box.style.display = 'block';
+  box.innerHTML = '<table>' + rows + '</table><p class="total">إجمالي الفاتورة: ' + r.total.toLocaleString('en-US') +
+    ' ر.س</p><p class="small">إصدار الخوارزمية ' + r.engineVersion + ' · غرامة تأخير التجديد: 500 ر.س أول مرة، و1,000 ثاني مرة، والثالثة إبعاد.</p>';
+  return false;
+}
+function runVisa(ev) {
+  ev.preventDefault();
+  function v(id) { return document.getElementById(id); }
+  var r = exitReentryFee({ type: v('v-type').value, months: +v('v-months').value || 1, outsideKingdom: v('v-outside').value === 'yes' });
+  var box = v('v-result');
+  box.style.display = 'block';
+  box.innerHTML = '<p>الرسم الأساسي: ' + r.base + ' ر.س (يغطي ' + r.coveredMonths + ' شهر) · أشهر إضافية: ' + r.extraMonths +
+    ' × ' + r.extraRate + ' ر.س</p><p class="total">الإجمالي: ' + r.total.toLocaleString('en-US') + ' ر.س</p>';
+  return false;
+}
+</script><footer><div class="wrap">
+<p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
+<p class="small">موقع مستقل لا يتبع أي جهة حكومية، والأرقام الملزمة هي الصادرة من الجهات الرسمية.</p>
+<p class="small"><a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a></p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
+</div></footer></body></html>
