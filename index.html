@@ -15,10 +15,12 @@ header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2d6;z-i
 .hrow{display:flex;align-items:center;gap:22px;padding:12px 0;flex-wrap:wrap}
 .brand{font-weight:900;font-size:26px;color:var(--green-dark)}
 nav a{color:var(--navy);text-decoration:none;margin-inline-start:16px;font-weight:600}
-.lang{margin-inline-start:auto;border:1.5px solid var(--green);color:var(--green-dark);background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;cursor:pointer}
+.lang{border:1.5px solid var(--green);color:var(--green-dark);background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;cursor:pointer}
+.contact-ico{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;width:42px;height:36px;border:1.5px solid var(--green);border-radius:999px;color:var(--green-dark);text-decoration:none;flex:none;background:#fff}
+.contact-ico svg{width:20px;height:20px}
 .cta{background:var(--gold);color:#231a02;border:none;border-radius:999px;padding:8px 20px;font-weight:800;cursor:pointer}
 .hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:56px 0 90px}
-.hero h1{font-size:44px;font-weight:900;margin:0 0 10px}
+.hero h1{font-size:44px;font-weight:900;margin:0 0 10px;line-height:1.3}
 .hero h1 .gold{color:var(--gold)}
 .hero p{max-width:640px;font-size:18px;opacity:.94}
 .trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
@@ -48,13 +50,78 @@ table.conf td,table.conf th{border:1px solid #e7e2d6;padding:8px 10px;text-align
 .diag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:10px;padding:10px 14px;margin-top:8px}
 .ok{color:var(--green-dark);font-weight:800}
 .bad{color:#a33;font-weight:800}
+html,body{overflow-x:hidden}
+img,table{max-width:100%}
+/* --- قائمة جانبية للهاتف (همبرغر) --- */
+.burger{display:none;background:#fff;border:1.5px solid var(--green);border-radius:10px;width:44px;height:40px;cursor:pointer;padding:9px 10px;flex:none}
+.burger span{display:block;height:3px;background:var(--green-dark);border-radius:2px;margin:4px 0}
+.backdrop{position:fixed;inset:0;background:rgba(10,25,18,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;inset-inline-start:0;width:290px;max-width:84vw;height:100dvh;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:18px 20px 30px;box-shadow:0 0 40px rgba(0,0,0,.25)}
+html[dir="rtl"] .drawer{transform:translateX(105%)}
+body.menu-open .drawer{transform:translateX(0)!important}
+body.menu-open .backdrop{opacity:1;pointer-events:auto}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer .dbrand{font-weight:900;font-size:24px;color:var(--green-dark)}
+.drawer .close{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:var(--navy);padding:4px 8px}
+.drawer a{display:block;color:var(--navy);text-decoration:none;font-weight:700;padding:9px 2px;border-bottom:1px solid #f0ebdb}
+.drawer a.sub{font-weight:600;padding-inline-start:16px;font-size:15px}
+.drawer .dsec{margin:14px 0 2px;font-size:13px;font-weight:800;color:var(--green-dark)}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:0 auto;width:fit-content;max-width:88vw;background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;text-align:center}
+.toast.show{opacity:1}
+/* --- تجاوب الهاتف --- */
+@media (max-width:720px){
+  .hrow{flex-wrap:nowrap;gap:10px;padding:10px 0}
+  .brand{font-size:21px;white-space:nowrap}
+  header nav{display:none}
+  header .cta{display:none}
+  .burger{display:block}
+  .lang{padding:3px 12px;font-size:14px}
+  .hero{padding:34px 0 78px}
+  .hero h1{font-size:29px;line-height:1.3}
+  .hero p{font-size:16px}
+  .trust span{font-size:12.5px;padding:3px 10px}
+  .calc-card{padding:18px 16px;margin-top:-56px}
+  section.block{padding:30px 0}
+  section.block h1{font-size:25px;line-height:1.6}
+  .grid{grid-template-columns:1fr}
+  .result table{display:block;overflow-x:auto}
+  table.conf{display:block;overflow-x:auto}
+  button.calc{width:100%}
+  .wrap{padding:0 14px}
+}
 </style></head>
 <body><header><div class="wrap hrow">
+<button class="burger" type="button" aria-label="القائمة" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
 <span class="brand">مستحقاتي</span>
 <nav><a href="/calculators/">الحاسبات</a><a href="/guides/">شروحات الخدمات</a><a href="/salaries/">الرواتب</a><a href="/updates/">تحديثات النظام</a><a href="/about/">من نحن</a></nav>
-<button class="lang" type="button">English</button>
+<a class="contact-ico" href="/suggest/" aria-label="تواصل معنا" title="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></a>
+<button class="lang" type="button" onclick="langSoon()">English</button>
 <button class="cta" type="button" onclick="location.href='/calculators/end-of-service/'">ابدأ الحساب</button>
 </div></header>
+<div class="backdrop" onclick="toggleMenu(false)"></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الموقع">
+<div class="dhead"><span class="dbrand">مستحقاتي</span><button class="close" type="button" aria-label="إغلاق" onclick="toggleMenu(false)">×</button></div>
+<a href="/">الرئيسية</a>
+<p class="dsec">الحاسبات</p>
+<a class="sub" href="/calculators/end-of-service/">حاسبة نهاية الخدمة</a>
+<a class="sub" href="/calculators/net-salary/">حاسبة صافي الراتب</a>
+<a class="sub" href="/calculators/iqama/">حاسبة رسوم الإقامة والمرافقين</a>
+<a class="sub" href="/calculators/retirement/">حاسبة معاش التقاعد</a>
+<a class="sub" href="/calculators/settlement-review/">راجع تسويتك</a>
+<a class="sub" href="/calculators/">كل الحاسبات</a>
+<p class="dsec">خدمات الموقع</p>
+<a href="/guides/">شروحات الخدمات</a>
+<a href="/salaries/">رواتب المهن</a>
+<a href="/updates/">تحديثات النظام</a>
+<a href="/suggest/">تواصل معنا</a>
+<a href="/conformance/">اختبار المطابقة</a>
+<a href="/about/">من نحن</a>
+</aside>
+<div class="toast" id="toast">النسخة الإنجليزية قيد الإعداد وستتوفر قريباً — English version coming soon</div>
+<script>
+function toggleMenu(open){document.body.classList.toggle('menu-open',open);}
+function langSoon(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+</script>
 <div class="hero"><div class="wrap">
 <h1>احسب <span class="gold">مستحقاتك</span> في السعودية</h1>
 <p>المرجع السعودي لحساب مستحقات العمل والرواتب. مكافأة نهاية الخدمة والتقاعد ورسوم الإقامة ورواتب المهن — محسوبة بنظام العمل السعودي وبمصادر رسمية موثقة، كل رقم بمادته.</p>
@@ -338,5 +405,6 @@ function runEOS(ev, p) {
 <p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
 <p class="small">موقع مستقل لا يتبع أي جهة حكومية، والأرقام الملزمة هي الصادرة من الجهات الرسمية.</p>
 <p class="small"><a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a></p>
+<p class="small">تواصل معنا: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
 <p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
 </div></footer></body></html>
