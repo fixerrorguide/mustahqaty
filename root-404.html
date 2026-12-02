@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة غير موجودة | مستحقاتي</title>
+<meta name="description" content="المرجع السعودي لحساب مستحقات العمل والرواتب">
+<meta name="theme-color" content="#0B6B3A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var _t=localStorage.getItem('mq-theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B6B3A;--green-dark:#084D2A;--navy:#0F2B46;--gold:#D9A62E;--bg:#FAF7F0;--ink:#1c2733}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Almarai',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+h1,h2,h3,.brand{font-family:'Almarai',sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2d6;z-index:10;box-shadow:0 10px 26px rgba(8,40,22,.07)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hrow{display:flex;align-items:center;gap:22px;padding:18px 0 16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:26px;color:var(--green-dark)}
+nav a{color:var(--navy);text-decoration:none;margin-inline-start:16px;font-weight:700;font-size:17px}
+.lang{border:1px solid #e3ddcc;color:var(--green-dark);background:#f7f3e8;border-radius:16px;padding:0 18px;height:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.contact-ico{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e3ddcc;border-radius:16px;color:var(--green-dark);text-decoration:none;flex:none;background:#f7f3e8;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.contact-ico svg{width:21px;height:21px}
+.cta{background:var(--green);color:#fff;border:none;border-radius:999px;padding:0 22px;height:44px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(8,40,22,.08)}
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:76px 0 110px;text-align:center}
+.hero h1{font-size:54px;font-weight:900;margin:0 0 12px;line-height:1.3}
+.hero h1 .gold{color:var(--gold)}
+.hero p{max-width:680px;font-size:19px;opacity:.88;margin-inline:auto}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:14px}
+.calc-card{background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(8,40,22,.28);padding:32px;margin-top:-64px;color:var(--ink)}
+.calc-card h2{margin-top:0;color:var(--green-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #d8d2c2;border-radius:12px;font:inherit;margin-top:4px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(11,107,58,.15)}
+button.calc{background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+.result{margin-top:18px;border-top:2px dashed #e3ddcc;padding-top:14px;display:none}
+.result table{width:100%;border-collapse:collapse}
+.result td,.result th{padding:6px 4px;border-bottom:1px solid #eee7d3;text-align:start}
+.result .total{font-size:20px;font-weight:900;color:var(--green-dark)}
+section.block{padding:76px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e7e2d6;border-radius:16px;padding:28px;box-shadow:0 6px 18px rgba(8,40,22,.05)}
+.card h3{margin:0 0 6px;color:var(--navy)}
+.card a{color:var(--green-dark);font-weight:700}
+section.block a{color:var(--green-dark);font-weight:600}
+footer{background:var(--navy);color:#dfe7ee;padding:44px 0 0;margin-top:30px;position:relative;overflow:hidden}
+footer a{color:#fff}
+.small{font-size:13px;opacity:.85}
+.flag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:8px;padding:2px 8px;font-size:12.5px}
+table.conf{width:100%;border-collapse:collapse;background:#fff}
+table.conf td,table.conf th{border:1px solid #e7e2d6;padding:8px 10px;text-align:start}
+.diag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:10px;padding:10px 14px;margin-top:8px}
+.ok{color:var(--green-dark);font-weight:800}
+.bad{color:#a33;font-weight:800}
+html,body{overflow-x:hidden}
+img,table{max-width:100%}
+/* --- قائمة جانبية للهاتف (همبرغر) --- */
+.burger{display:none;background:#f7f3e8;border:1px solid #e3ddcc;border-radius:16px;width:44px;height:44px;cursor:pointer;padding:11px 11px;flex:none;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.burger span{display:block;height:2.5px;background:var(--green-dark);border-radius:3px;margin:4.5px 0}
+.backdrop{position:fixed;inset:0;background:rgba(10,25,18,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;inset-inline-start:0;width:290px;max-width:84vw;height:100dvh;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:18px 20px 30px;box-shadow:0 0 40px rgba(0,0,0,.25)}
+html[dir="rtl"] .drawer{transform:translateX(105%)}
+body.menu-open .drawer{transform:translateX(0)!important}
+body.menu-open .backdrop{opacity:1;pointer-events:auto}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer .dbrand{font-weight:900;font-size:24px;color:var(--green-dark)}
+.drawer .close{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:var(--navy);padding:4px 8px}
+.drawer a{display:block;color:var(--navy);text-decoration:none;font-weight:700;padding:9px 2px;border-bottom:1px solid #f0ebdb}
+.drawer a.sub{font-weight:600;padding-inline-start:16px;font-size:15px}
+.drawer .dsec{margin:14px 0 2px;font-size:13px;font-weight:800;color:var(--green-dark)}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:0 auto;width:fit-content;max-width:88vw;background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;text-align:center}
+.toast.show{opacity:1}
+/* --- شعار وأيقونات وأزرار نتيجة --- */
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brandmark{width:36px;height:36px;flex:none}
+.dbrand{display:inline-flex;align-items:center;gap:8px}
+.card .ico{width:50px;height:50px;color:var(--green);margin-bottom:10px;background:#eef5ee;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.card .ico svg{width:26px;height:26px}
+.brandmark{filter:drop-shadow(0 3px 5px rgba(8,40,22,.18))}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e3ddcc;border-radius:16px;color:var(--green-dark);background:#f7f3e8;cursor:pointer;flex:none;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.theme-btn svg{width:20px;height:20px}
+.racts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.racts button{background:#fff;border:1.5px solid var(--green);color:var(--green-dark);border-radius:999px;padding:7px 18px;font-weight:800;cursor:pointer;font:inherit;font-size:14.5px}
+.stackbar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 4px;background:#eee7d3}
+.stackbar div{height:100%}
+.stackleg{font-size:13px;margin:2px 0 8px}
+/* --- أدوات المقارنة وعدّاد التقاعد --- */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.duo .subcard{background:#fff;border:1px solid #e7e2d6;border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(8,40,22,.05)}
+html[data-theme="dark"] .duo .subcard{background:#16211a;border-color:#263129}
+.progress{height:20px;border-radius:999px;background:#eee7d3;overflow:hidden;margin:10px 0 6px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s ease}
+html[data-theme="dark"] .progress{background:#263129}
+.verdict{font-size:19px;font-weight:900;color:var(--green-dark)}
+html[data-theme="dark"] .verdict{color:#8fd79f}
+/* --- شريط إحصاءات الثقة --- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:20px 16px;text-align:center}
+.stat-n{display:block;font-size:24px;font-weight:900;color:var(--green-dark);line-height:1.5}
+.stat-l{display:block;font-size:14px;margin-top:4px}
+html[data-theme="dark"] .stat{background:#16211a;border-color:#263129}
+html[data-theme="dark"] .stat-n{color:#8fd79f}
+/* --- شريط نتيجة أخضر وتخطيط حاسبة بعمودين (نمط جسر بهويتنا) --- */
+.rband{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;font-weight:900;font-size:19px;padding:16px 20px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.rband::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 10px,transparent 10px 22px);pointer-events:none}
+.rband .ramt{display:block;font-size:31px;margin-top:2px}
+.rplaceholder{opacity:.75}
+@media (min-width:900px){
+  .calc-card.split{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .calc-card.split h2{grid-column:1/-1}
+  .calc-card.split .result{display:block;grid-column:2;margin-top:0;border-top:none;background:#fff;border:1px solid #e7e2d6;border-radius:16px;padding:20px;box-shadow:0 10px 26px rgba(8,40,22,.07)}
+  html[data-theme="dark"] .calc-card.split .result{background:#10160f;border-color:#263129}
+  .calc-card.split-tall>p:first-child{grid-column:1/-1}
+  .calc-card.split-tall .result{grid-row:2/span 2}
+  .calc-card.split>p.small{grid-column:1/-1}
+}
+/* --- شارات مصادر التذييل والعلامة المائية --- */
+.srcbadges{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+.srcbadges span{border:1px solid rgba(255,255,255,.35);color:#eaf2ec;border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:700}
+.watermark{font-size:clamp(84px,17vw,180px);font-weight:900;line-height:.95;text-align:center;color:rgba(255,255,255,.05);user-select:none;pointer-events:none;margin-top:4px}
+/* --- حركات خفيفة --- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.calc-card{animation:rise .45s ease both}
+.result.show{animation:rise .35s ease both}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(8,40,22,.10)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* --- الوضع الليلي --- */
+html[data-theme="dark"] body{background:#0d130f;color:#e6ede7}
+html[data-theme="dark"] header{background:#131a15;border-color:#263129}
+html[data-theme="dark"] nav a{color:#cfe0d2}
+html[data-theme="dark"] .calc-card,html[data-theme="dark"] .card{background:#16211a;color:#e6ede7;border-color:#263129;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1712;color:#e6ede7;border-color:#33453a}
+html[data-theme="dark"] .drawer{background:#131a15}
+html[data-theme="dark"] .drawer a{color:#e6ede7;border-color:#263129}
+html[data-theme="dark"] .lang,html[data-theme="dark"] .contact-ico,html[data-theme="dark"] .burger,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .racts button{background:#1a241c;color:#8fd79f;border-color:#263129}
+html[data-theme="dark"] .card .ico{background:#1b2a20}
+html[data-theme="dark"] header{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html[data-theme="dark"] .burger span{background:#8fd79f}
+html[data-theme="dark"] .result{border-color:#33453a}
+html[data-theme="dark"] .result td,html[data-theme="dark"] .result th,html[data-theme="dark"] table.conf td,html[data-theme="dark"] table.conf th{border-color:#263129}
+html[data-theme="dark"] table.conf{background:#16211a}
+html[data-theme="dark"] section.block a,html[data-theme="dark"] .card a{color:#8fd79f}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .calc-card h2,html[data-theme="dark"] .result .total,html[data-theme="dark"] .ok{color:#8fd79f}
+html[data-theme="dark"] .drawer .dsec,html[data-theme="dark"] .drawer .dbrand{color:#8fd79f}
+html[data-theme="dark"] .diag,html[data-theme="dark"] .flag{background:#2a2410;border-color:#6b5a1e;color:#f0d98c}
+html[data-theme="dark"] .stackbar{background:#263129}
+/* --- بحث الموقع --- */
+.searchbar{background:#fff;border-bottom:1px solid transparent;padding:0;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+body.search-open .searchbar{max-height:110px;padding:12px 0;border-bottom-color:#e7e2d6;overflow:visible}
+.dctrl{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 2px;margin-top:10px;border-top:1px solid #f0ebdb}
+.dctrl button,.dctrl a{flex:1 1 30%;text-align:center;background:#f7f3e8;border:1px solid #e3ddcc;border-radius:14px;padding:9px 4px;font:inherit;font-size:14.5px;font-weight:700;color:var(--green-dark);text-decoration:none;cursor:pointer;white-space:nowrap}
+.drawer .dctrl a{border-bottom:1px solid #e3ddcc}
+html[data-theme="dark"] .dctrl{border-top-color:#263129}
+html[data-theme="dark"] .dctrl button,html[data-theme="dark"] .dctrl a{background:#1a241c;border-color:#263129;color:#8fd79f}
+.sbox{position:relative;max-width:780px;margin:0 auto}
+.sbox input{width:100%;padding:13px 18px;padding-inline-start:48px;border:1.5px solid #b9d6c0;border-radius:999px;font-size:16.5px;background:#fff;margin-top:0;box-shadow:0 4px 14px rgba(8,40,22,.06)}
+.sbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,166,46,.25)}
+.sico{position:absolute;inset-inline-start:17px;top:15px;width:21px;height:21px;color:var(--green-dark);pointer-events:none}
+.sres{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:1px solid #e7e2d6;border-radius:14px;box-shadow:0 18px 40px rgba(8,40,22,.18);overflow:hidden;display:none;z-index:30;text-align:start}
+.sres.show{display:block}
+.sres a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid #f0ebdb;font-weight:600}
+.sres a:last-child{border-bottom:none}
+.sres a:hover,.sres a.act{background:#f4f1e6}
+.sres .tag{font-size:12px;color:var(--green-dark);font-weight:800;white-space:nowrap;background:#eef5ee;border-radius:999px;padding:2px 10px}
+.sres .none{padding:12px 16px;color:#777}
+html[data-theme="dark"] .searchbar{background:#131a15;border-color:#263129}
+html[data-theme="dark"] .sres{background:#16211a;border-color:#263129}
+html[data-theme="dark"] .sres a{color:#e6ede7;border-color:#263129}
+html[data-theme="dark"] .sres a:hover,html[data-theme="dark"] .sres a.act{background:#1b2a20}
+html[data-theme="dark"] .sres .tag{background:#1b2a20;color:#8fd79f}
+html[data-theme="dark"] .sico{color:#8fd79f}
+/* --- الأسئلة الشائعة --- */
+details.faq{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:16px 20px;margin-bottom:12px;box-shadow:0 4px 14px rgba(8,40,22,.04)}
+details.faq summary{font-weight:800;cursor:pointer;color:var(--navy);font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:26px;font-weight:900;color:var(--green);line-height:1;flex:none}
+details.faq[open ] summary::after{content:"−"}
+details.faq p{margin:8px 0 2px}
+html[data-theme="dark"] details.faq{background:#16211a;border-color:#263129}
+html[data-theme="dark"] details.faq summary{color:#cfe0d2}
+/* --- الطباعة --- */
+.print-head{display:none}
+@media print{
+  header,footer,.drawer,.backdrop,.toast,.racts,.burger,button,.searchbar{display:none!important}
+  body{background:#fff}
+  .calc-card{box-shadow:none;margin:0;animation:none}
+  input,select,textarea{border:none;padding:2px 0}
+  label{margin-top:8px}
+  .result{display:block!important}
+  .print-head{display:block;font-weight:900;font-size:20px;color:var(--green-dark);margin-bottom:8px}
+  section.block{padding:6px 0}
+}
+/* --- تجاوب الهاتف --- */
+@media (max-width:720px){
+  .hrow{flex-wrap:nowrap;gap:8px;padding:14px 0 12px}
+  .brand{font-size:19px;white-space:nowrap}
+  .brandmark{width:30px;height:30px}
+  .lang{height:40px;padding:0 12px;font-size:13px}
+  .theme-btn,.contact-ico{width:40px;height:40px}
+  .burger{width:40px;height:40px;padding:9px}
+  header nav{display:none}
+  header .hctl{display:none}
+  header .cta{display:none}
+  .burger{display:block}
+  .lang{padding:3px 12px;font-size:14px}
+  .hero{padding:40px 0 84px}
+  .hero h1{font-size:32px;line-height:1.3}
+  .hero p{font-size:16px}
+  .trust span{font-size:12.5px;padding:3px 10px}
+  .calc-card{padding:20px 16px;margin-top:-56px}
+  section.block{padding:48px 0}
+  section.block h1{font-size:25px;line-height:1.6}
+  .grid{grid-template-columns:1fr}
+  .result table{display:block;overflow-x:auto}
+  table.conf{display:block;overflow-x:auto}
+  button.calc{width:100%}
+  .wrap{padding:0 14px}
+}
+</style></head>
+<body><div class="print-head">مستحقاتي — mustahqaty.com</div><header><div class="wrap hrow">
+<button class="burger" type="button" aria-label="القائمة" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
+<span class="brand"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6B3A"/><path d="M17 33.5l9.5 9.5L47 21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 51h30" stroke="#D9A62E" stroke-width="4" stroke-linecap="round"/></svg>مستحقاتي</span>
+<nav><a href="/calculators/">الحاسبات</a><a href="/guides/">شروحات الخدمات</a><a href="/salaries/">الرواتب</a><a href="/updates/">تحديثات النظام</a><a href="/about/">من نحن</a></nav>
+<a class="contact-ico hctl" href="/suggest/" aria-label="تواصل معنا" title="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></a>
+<button class="theme-btn hctl" type="button" aria-label="الوضع الليلي" title="الوضع الليلي" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+<button class="lang hctl" type="button" onclick="langSoon()">English</button>
+<button class="cta" type="button" onclick="location.href='/calculators/end-of-service/'">احسب مكافأتك</button>
+<button class="theme-btn search-btn" type="button" aria-label="بحث في خدمات الموقع" title="بحث في خدمات الموقع" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg></button>
+</div></header>
+<div class="searchbar"><div class="wrap"><div class="sbox">
+<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
+<input id="mq-search" type="search" placeholder="ابحث في خدمات الموقع…" autocomplete="off" aria-label="بحث في خدمات الموقع">
+<div class="sres" id="mq-sres"></div>
+</div></div></div>
+<div class="backdrop" onclick="toggleMenu(false)"></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الموقع">
+<div class="dhead"><span class="dbrand"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6B3A"/><path d="M17 33.5l9.5 9.5L47 21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 51h30" stroke="#D9A62E" stroke-width="4" stroke-linecap="round"/></svg>مستحقاتي</span><button class="close" type="button" aria-label="إغلاق" onclick="toggleMenu(false)">×</button></div>
+<a href="/">الرئيسية</a>
+<p class="dsec">الحاسبات</p>
+<a class="sub" href="/calculators/end-of-service/">حاسبة نهاية الخدمة</a>
+<a class="sub" href="/calculators/net-salary/">حاسبة صافي الراتب</a>
+<a class="sub" href="/calculators/iqama/">حاسبة رسوم الإقامة والمرافقين</a>
+<a class="sub" href="/calculators/retirement/">حاسبة معاش التقاعد</a>
+<a class="sub" href="/calculators/settlement-review/">راجع تسويتك</a>
+<a class="sub" href="/calculators/overtime/">حاسبة أجر العمل الإضافي</a>
+<a class="sub" href="/calculators/date-converter/">محول التاريخ الهجري والميلادي</a>
+<a class="sub" href="/calculators/offer-compare/">مقارنة عرضَي عمل</a>
+<a class="sub" href="/calculators/family-plan/">مخطط تكلفة الأسرة لسنوات</a>
+<a class="sub" href="/calculators/wage-check/">فاحص الأجر المسجل في التأمينات</a>
+<a class="sub" href="/calculators/final-settlement/">المخالصة النهائية الشاملة</a>
+<a class="sub" href="/calculators/leave-balance/">حاسبة رصيد الإجازات</a>
+<a class="sub" href="/calculators/notice-period/">حاسبة فترة الإشعار وآخر يوم عمل</a>
+<a class="sub" href="/calculators/daily-wage/">حاسبة أجر اليوم وخصم الغياب</a>
+<a class="sub" href="/calculators/service-length/">حاسبة مدة الخدمة</a>
+<a class="sub" href="/calculators/">كل الحاسبات</a>
+<p class="dsec">خدمات الموقع</p>
+<a href="/guides/">شروحات الخدمات</a>
+<a href="/salaries/">رواتب المهن</a>
+<a href="/updates/">تحديثات النظام</a>
+<a href="/questions/">أسئلة وأجوبة</a>
+<a href="/suggest/">تواصل معنا</a>
+<a href="/conformance/">اختبار المطابقة</a>
+<a href="/about/">من نحن</a>
+<div class="dctrl">
+<button type="button" onclick="langSoon()">English</button>
+<button type="button" onclick="toggleTheme()">الوضع الليلي</button>
+<a href="/suggest/">تواصل معنا</a>
+</div>
+</aside>
+<div class="toast" id="toast">النسخة الإنجليزية قيد الإعداد وستتوفر قريباً — English version coming soon</div>
+<script>
+function toggleMenu(open){document.body.classList.toggle('menu-open',open);}
+function langSoon(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function toggleTheme(){var h=document.documentElement;var d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'':'dark');try{localStorage.setItem('mq-theme',d?'':'dark');}catch(e){}}
+var MQ_INDEX=[
+{t:'حاسبة نهاية الخدمة',u:'/calculators/end-of-service/',tag:'حاسبة',k:'مكافأة نهاية الخدمة مستحقات ترك العمل استقالة فصل تعويض رصيد إجازات مهلة إشعار'},
+{t:'حاسبة صافي الراتب',u:'/calculators/net-salary/',tag:'حاسبة',k:'راتب راتبي رواتب صافي إجمالي تأمينات خصم استقطاع أجر'},
+{t:'حاسبة رسوم الإقامة والمرافقين',u:'/calculators/iqama/',tag:'حاسبة',k:'إقامة تجديد مرافقين تابعين مقابل مالي رسوم غرامة تأشيرة خروج وعودة منبه انتهاء صلاحية'},
+{t:'حاسبة معاش التقاعد',u:'/calculators/retirement/',tag:'حاسبة',k:'تقاعد معاش تأمينات تقاعد مبكر شيخوخة'},
+{t:'راجع تسويتك',u:'/calculators/settlement-review/',tag:'أداة',k:'تسوية تسويتي تسويه مراجعة فرق صاحب عمل حقوق مقارنة نهاية خدمة'},
+{t:'حاسبة أجر العمل الإضافي',u:'/calculators/overtime/',tag:'حاسبة',k:'إضافي أوفرتايم ساعات زيادة أجر عمل'},
+{t:'محول التاريخ الهجري والميلادي',u:'/calculators/date-converter/',tag:'أداة',k:'تاريخ هجري ميلادي تحويل أم القرى تقويم'},
+{t:'مقارنة عرضَي عمل',u:'/calculators/offer-compare/',tag:'حاسبة',k:'مقارنة عرض عروض عمل وظيفة عرضين أفضل راتب انتقال قبول'},
+{t:'مخطط تكلفة الأسرة لسنوات',u:'/calculators/family-plan/',tag:'حاسبة',k:'أسرة عائلة مرافقون تابعون تخطيط سنوات تكلفة إقامة مستقبل ميزانية'},
+{t:'فاحص الأجر المسجل في التأمينات',u:'/calculators/wage-check/',tag:'أداة',k:'أجر مسجل تأمينات فحص فرق اشتراك معاش تسجيل أقل فعلي'},
+{t:'المخالصة النهائية الشاملة',u:'/calculators/final-settlement/',tag:'حاسبة',k:'مخالصة نهائية شاملة تصفية مستحقات كاملة إجازات إشعار متأخرات رواتب'},
+{t:'حاسبة رصيد الإجازات',u:'/calculators/leave-balance/',tag:'حاسبة',k:'إجازة إجازات رصيد سنوية مستحقة قيمة أيام أجرة'},
+{t:'حاسبة فترة الإشعار وآخر يوم عمل',u:'/calculators/notice-period/',tag:'حاسبة',k:'إشعار مهلة آخر يوم عمل استقالة إنهاء تعويض إشعار'},
+{t:'حاسبة أجر اليوم وخصم الغياب',u:'/calculators/daily-wage/',tag:'حاسبة',k:'أجر يوم ساعة غياب خصم تأخير يومية'},
+{t:'حاسبة مدة الخدمة',u:'/calculators/service-length/',tag:'حاسبة',k:'مدة خدمة سنوات شهور هجري ميلادي فترة عمل'},
+{t:'حاسبة معاش التقاعد — عدّاد الشهور المتبقية',u:'/calculators/retirement/',tag:'حاسبة',k:'متبقي شهور استحقاق عدّاد متى أتقاعد'},
+{t:'أسئلة وأجوبة — اسأل مستحقاتي',u:'/questions/',tag:'صفحة',k:'أسئلة أجوبة اسأل سؤال شائعة استفسار'},
+{t:'كل الحاسبات',u:'/calculators/',tag:'صفحة',k:'حاسبات أدوات خدمات'},
+{t:'شروحات الخدمات',u:'/guides/',tag:'صفحة',k:'شرح كيف تحسب أدلة خدمات'},
+{t:'شرح حساب مكافأة نهاية الخدمة',u:'/guides/end-of-service-calculation/',tag:'شرح',k:'شرح نهاية الخدمة مكافأة مواد نظام العمل'},
+{t:'شرح رسوم الإقامة والمقابل المالي',u:'/guides/iqama-fees/',tag:'شرح',k:'شرح إقامة رسوم مقابل مالي مرافقين'},
+{t:'شرح نظامي التأمينات القديم والجديد',u:'/guides/gosi-two-systems/',tag:'شرح',k:'تأمينات اجتماعية نظامين قديم جديد فئة انتقالية'},
+{t:'رواتب المهن في السعودية',u:'/salaries/',tag:'صفحة',k:'رواتب راتب مهن وظائف متوسط أجور سوق عمل'},
+{t:'تحديثات النظام وسجل التغييرات',u:'/updates/',tag:'صفحة',k:'تحديثات تغييرات نظام جديد'},
+{t:'تواصل معنا واقترح تطويراً',u:'/suggest/',tag:'صفحة',k:'تواصل اقتراح ملاحظة بريد'},
+{t:'اختبار المطابقة',u:'/conformance/',tag:'صفحة',k:'مطابقة اختبار تحقق حسابات'},
+{t:'من نحن',u:'/about/',tag:'صفحة',k:'عن الموقع مستحقاتي'},
+{t:'الصفحة الرئيسية',u:'/',tag:'صفحة',k:'رئيسية بداية'}
+];
+function mqNorm(s){return (s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();}
+function mqSearch(){
+  var inp=document.getElementById('mq-search'),box=document.getElementById('mq-sres');
+  if(!inp||!box){return;}
+  var q=mqNorm(inp.value);
+  if(!q){box.className='sres';box.innerHTML='';return;}
+  var words=q.split(' '),hits=[];
+  for(var i=0;i<MQ_INDEX.length;i++){var it=MQ_INDEX[i],hay=mqNorm(it.t+' '+it.k),ok=true;
+    for(var w=0;w<words.length;w++){if(hay.indexOf(words[w])===-1){ok=false;break;}}
+    if(ok){hits.push(it);}}
+  hits=hits.slice(0,8);
+  if(!hits.length){box.innerHTML='<div class="none">لا توجد خدمة مطابقة — جرّب كلمة أخرى مثل: إقامة، راتب، تقاعد</div>';box.className='sres show';return;}
+  var h='';
+  for(var j=0;j<hits.length;j++){h+='<a href="'+hits[j].u+'"'+(j===0?' class="act"':'')+'><span>'+hits[j].t+'</span><span class="tag">'+hits[j].tag+'</span></a>';}
+  box.innerHTML=h;box.className='sres show';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=document.getElementById('mq-search'),box=document.getElementById('mq-sres');
+  if(!inp||!box){return;}
+  inp.addEventListener('input',mqSearch);
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var f=box.querySelector('a');if(f){location.href=f.getAttribute('href');}}
+    if(e.key==='Escape'){box.className='sres';}
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.sbox')){box.className='sres';}});
+});
+function toggleSearch(){var b=document.body;var open=b.classList.toggle('search-open');if(open){setTimeout(function(){var i=document.getElementById('mq-search');if(i){i.focus();}} ,90);}else{var r=document.getElementById('mq-sres');if(r){r.className='sres';}}}
+function printResult(){window.print();}
+function shareWA(){var t=window._shareText||('حسبت نتيجتي في موقع مستحقاتي: '+location.href);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+function resultActs(){return '<div class="racts"><button type="button" onclick="printResult()">طباعة النتيجة أو حفظها</button><button type="button" onclick="shareWA()">مشاركة عبر واتساب</button></div>';}
+// ==== MQDATES START ====
+// مدة الخدمة: بالتواريخ أو بالمدة (سنوات/شهور/أيام). في وضع المدة تُبنى
+// تواريخ مكافئة من قاعدة ثابتة (2000-01-01) حتى يبقى حساب المحركات
+// بالتواريخ هو المصدر الوحيد للحقيقة، وتُعرض المدة كما أُدخلت.
+function mqModeToggle(p) {
+  var m = document.getElementById(p + 'mode');
+  var dur = m && m.value === 'duration';
+  var sc = document.getElementById(p + 'start-cell'), ec = document.getElementById(p + 'end-cell');
+  if (sc) sc.style.display = dur ? 'none' : '';
+  if (ec) ec.style.display = dur ? 'none' : '';
+  var s = document.getElementById(p + 'start'), e = document.getElementById(p + 'end');
+  if (s) s.required = !dur;
+  if (e) e.required = !dur;
+  var cells = document.querySelectorAll('.durcell[data-p="' + p + '"]');
+  for (var i = 0; i < cells.length; i++) cells[i].style.display = dur ? '' : 'none';
+}
+function mqGetDates(p) {
+  var m = document.getElementById(p + 'mode');
+  if (m && m.value === 'duration') {
+    var y = +document.getElementById(p + 'dur-y').value || 0;
+    var mo = +document.getElementById(p + 'dur-m').value || 0;
+    var d = +document.getElementById(p + 'dur-d').value || 0;
+    if (y + mo + d <= 0) throw new Error('duration required');
+    var e2 = new Date(Date.UTC(2000 + y, mo, 1));
+    e2.setUTCDate(e2.getUTCDate() + d);
+    return { startDate: '2000-01-01', endDate: e2.toISOString().slice(0, 10),
+             entered: { years: y, months: mo, days: d } };
+  }
+  return { startDate: document.getElementById(p + 'start').value,
+           endDate: document.getElementById(p + 'end').value, entered: null };
+}
+// ==== MQDATES END ====
+function downloadReminder() {
+  var v = document.getElementById('r-expiry').value;
+  if (!v) { alert('أدخل تاريخ انتهاء الإقامة أولاً.'); return; }
+  var dt = v.replace(/-/g, '');
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mustahaqaty//Iqama Reminder//AR',
+    'BEGIN:VEVENT', 'UID:iqama-' + dt + '@mustahqaty.com', 'DTSTAMP:' + dt + 'T090000',
+    'DTSTART;VALUE=DATE:' + dt, 'DTEND;VALUE=DATE:' + dt,
+    'SUMMARY:انتهاء الإقامة اليوم — جدّد فوراً إن لم تكن جددت',
+    'DESCRIPTION:تذكير من موقع مستحقاتي بانتهاء إقامتك. تأخير التجديد غرامته 500 ر.س أول مرة و1,000 ثاني مرة والإبعاد في الثالثة.',
+    'BEGIN:VALARM', 'TRIGGER:-P30D', 'ACTION:DISPLAY', 'DESCRIPTION:بقي 30 يوماً على انتهاء إقامتك — ابدأ التجديد', 'END:VALARM',
+    'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:بقي 7 أيام على انتهاء إقامتك', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'iqama-expiry-reminder.ics';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+</script>
+<div class="wrap"><section class="block">
+<h1>الصفحة غير موجودة</h1>
+<p>الرابط الذي طلبته غير متاح — ربما نُقلت الصفحة أو تغيّر عنوانها. جرّب من هنا:</p>
+<div class="cards">
+<div class="card"><h3>الحاسبات</h3><p>نهاية الخدمة، التقاعد، الإقامة، صافي الراتب، والمزيد.</p><a href="/calculators/">كل الحاسبات</a></div>
+<div class="card"><h3>الرئيسية</h3><p>ابدأ من الصفحة الرئيسية لمستحقاتي.</p><a href="/">الصفحة الرئيسية</a></div>
+</div>
+</section></div><footer><div class="wrap">
+<p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
+<p class="small">موقع مستقل لا يتبع أي جهة حكومية، والأرقام الملزمة هي الصادرة من الجهات الرسمية.</p>
+<p class="small" style="margin-top:16px">جهات المصادر الرسمية التي تُبنى عليها أرقام الموقع:</p>
+<div class="srcbadges"><span>وزارة الموارد البشرية والتنمية الاجتماعية</span><span>هيئة الخبراء بمجلس الوزراء</span><span>المؤسسة العامة للتأمينات الاجتماعية GOSI</span><span>منصة قوى</span></div>
+<p class="small"><a href="/questions/">أسئلة وأجوبة</a> · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a></p>
+<p class="small">تواصل معنا: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
+</div><div class="watermark">مستحقاتي</div></footer></body></html>
