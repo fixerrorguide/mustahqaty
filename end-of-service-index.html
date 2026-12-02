@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة نهاية الخدمة | مستحقاتي</title>
+<meta name="description" content="المرجع السعودي لحساب مستحقات العمل والرواتب">
+<meta name="theme-color" content="#0B6B3A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var _t=localStorage.getItem('mq-theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B6B3A;--green-dark:#084D2A;--navy:#0F2B46;--gold:#D9A62E;--bg:#FAF7F0;--ink:#1c2733}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Almarai',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+h1,h2,h3,.brand{font-family:'Almarai',sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2d6;z-index:10;box-shadow:0 10px 26px rgba(8,40,22,.07)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hrow{display:flex;align-items:center;gap:22px;padding:18px 0 16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:26px;color:var(--green-dark)}
+nav a{color:var(--navy);text-decoration:none;margin-inline-start:16px;font-weight:600}
+.lang{border:1px solid #e3ddcc;color:var(--green-dark);background:#f7f3e8;border-radius:16px;padding:0 18px;height:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.contact-ico{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e3ddcc;border-radius:16px;color:var(--green-dark);text-decoration:none;flex:none;background:#f7f3e8;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.contact-ico svg{width:21px;height:21px}
+.cta{background:var(--gold);color:#231a02;border:none;border-radius:999px;padding:0 22px;height:44px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(8,40,22,.08)}
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:56px 0 90px}
+.hero h1{font-size:44px;font-weight:900;margin:0 0 10px;line-height:1.3}
+.hero h1 .gold{color:var(--gold)}
+.hero p{max-width:640px;font-size:18px;opacity:.94}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:14px}
+.calc-card{background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(8,40,22,.28);padding:26px;margin-top:-64px;color:var(--ink)}
+.calc-card h2{margin-top:0;color:var(--green-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #d8d2c2;border-radius:10px;font:inherit;margin-top:4px;background:#fff}
+button.calc{background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+.result{margin-top:18px;border-top:2px dashed #e3ddcc;padding-top:14px;display:none}
+.result table{width:100%;border-collapse:collapse}
+.result td,.result th{padding:6px 4px;border-bottom:1px solid #eee7d3;text-align:start}
+.result .total{font-size:20px;font-weight:900;color:var(--green-dark)}
+section.block{padding:44px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;color:var(--navy)}
+.card a{color:var(--green-dark);font-weight:700}
+section.block a{color:var(--green-dark);font-weight:600}
+footer{background:var(--navy);color:#dfe7ee;padding:40px 0;margin-top:30px}
+footer a{color:#fff}
+.small{font-size:13px;opacity:.85}
+.flag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:8px;padding:2px 8px;font-size:12.5px}
+table.conf{width:100%;border-collapse:collapse;background:#fff}
+table.conf td,table.conf th{border:1px solid #e7e2d6;padding:8px 10px;text-align:start}
+.diag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:10px;padding:10px 14px;margin-top:8px}
+.ok{color:var(--green-dark);font-weight:800}
+.bad{color:#a33;font-weight:800}
+html,body{overflow-x:hidden}
+img,table{max-width:100%}
+/* --- قائمة جانبية للهاتف (همبرغر) --- */
+.burger{display:none;background:#f7f3e8;border:1px solid #e3ddcc;border-radius:16px;width:44px;height:44px;cursor:pointer;padding:11px 11px;flex:none;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.burger span{display:block;height:2.5px;background:var(--green-dark);border-radius:3px;margin:4.5px 0}
+.backdrop{position:fixed;inset:0;background:rgba(10,25,18,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;inset-inline-start:0;width:290px;max-width:84vw;height:100dvh;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:18px 20px 30px;box-shadow:0 0 40px rgba(0,0,0,.25)}
+html[dir="rtl"] .drawer{transform:translateX(105%)}
+body.menu-open .drawer{transform:translateX(0)!important}
+body.menu-open .backdrop{opacity:1;pointer-events:auto}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer .dbrand{font-weight:900;font-size:24px;color:var(--green-dark)}
+.drawer .close{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:var(--navy);padding:4px 8px}
+.drawer a{display:block;color:var(--navy);text-decoration:none;font-weight:700;padding:9px 2px;border-bottom:1px solid #f0ebdb}
+.drawer a.sub{font-weight:600;padding-inline-start:16px;font-size:15px}
+.drawer .dsec{margin:14px 0 2px;font-size:13px;font-weight:800;color:var(--green-dark)}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:0 auto;width:fit-content;max-width:88vw;background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;text-align:center}
+.toast.show{opacity:1}
+/* --- شعار وأيقونات وأزرار نتيجة --- */
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brandmark{width:36px;height:36px;flex:none}
+.dbrand{display:inline-flex;align-items:center;gap:8px}
+.card .ico{width:50px;height:50px;color:var(--green);margin-bottom:10px;background:#eef5ee;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.card .ico svg{width:26px;height:26px}
+.brandmark{filter:drop-shadow(0 3px 5px rgba(8,40,22,.18))}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e3ddcc;border-radius:16px;color:var(--green-dark);background:#f7f3e8;cursor:pointer;flex:none;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.theme-btn svg{width:20px;height:20px}
+.racts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.racts button{background:#fff;border:1.5px solid var(--green);color:var(--green-dark);border-radius:999px;padding:7px 18px;font-weight:800;cursor:pointer;font:inherit;font-size:14.5px}
+.stackbar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 4px;background:#eee7d3}
+.stackbar div{height:100%}
+.stackleg{font-size:13px;margin:2px 0 8px}
+/* --- حركات خفيفة --- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.calc-card{animation:rise .45s ease both}
+.result.show{animation:rise .35s ease both}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(8,40,22,.10)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* --- الوضع الليلي --- */
+html[data-theme="dark"] body{background:#0d130f;color:#e6ede7}
+html[data-theme="dark"] header{background:#131a15;border-color:#263129}
+html[data-theme="dark"] nav a{color:#cfe0d2}
+html[data-theme="dark"] .calc-card,html[data-theme="dark"] .card{background:#16211a;color:#e6ede7;border-color:#263129;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1712;color:#e6ede7;border-color:#33453a}
+html[data-theme="dark"] .drawer{background:#131a15}
+html[data-theme="dark"] .drawer a{color:#e6ede7;border-color:#263129}
+html[data-theme="dark"] .lang,html[data-theme="dark"] .contact-ico,html[data-theme="dark"] .burger,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .racts button{background:#1a241c;color:#8fd79f;border-color:#263129}
+html[data-theme="dark"] .card .ico{background:#1b2a20}
+html[data-theme="dark"] header{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html[data-theme="dark"] .burger span{background:#8fd79f}
+html[data-theme="dark"] .result{border-color:#33453a}
+html[data-theme="dark"] .result td,html[data-theme="dark"] .result th,html[data-theme="dark"] table.conf td,html[data-theme="dark"] table.conf th{border-color:#263129}
+html[data-theme="dark"] table.conf{background:#16211a}
+html[data-theme="dark"] section.block a,html[data-theme="dark"] .card a{color:#8fd79f}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .calc-card h2,html[data-theme="dark"] .result .total,html[data-theme="dark"] .ok{color:#8fd79f}
+html[data-theme="dark"] .drawer .dsec,html[data-theme="dark"] .drawer .dbrand{color:#8fd79f}
+html[data-theme="dark"] .diag,html[data-theme="dark"] .flag{background:#2a2410;border-color:#6b5a1e;color:#f0d98c}
+html[data-theme="dark"] .stackbar{background:#263129}
+/* --- بحث الموقع --- */
+.searchbar{background:#fff;border-bottom:1px solid #e7e2d6;padding:12px 0}
+.sbox{position:relative;max-width:780px;margin:0 auto}
+.sbox input{width:100%;padding:13px 18px;padding-inline-start:48px;border:1.5px solid #b9d6c0;border-radius:999px;font-size:16.5px;background:#fff;margin-top:0;box-shadow:0 4px 14px rgba(8,40,22,.06)}
+.sbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,166,46,.25)}
+.sico{position:absolute;inset-inline-start:17px;top:15px;width:21px;height:21px;color:var(--green-dark);pointer-events:none}
+.sres{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:1px solid #e7e2d6;border-radius:14px;box-shadow:0 18px 40px rgba(8,40,22,.18);overflow:hidden;display:none;z-index:30;text-align:start}
+.sres.show{display:block}
+.sres a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid #f0ebdb;font-weight:600}
+.sres a:last-child{border-bottom:none}
+.sres a:hover,.sres a.act{background:#f4f1e6}
+.sres .tag{font-size:12px;color:var(--green-dark);font-weight:800;white-space:nowrap;background:#eef5ee;border-radius:999px;padding:2px 10px}
+.sres .none{padding:12px 16px;color:#777}
+html[data-theme="dark"] .searchbar{background:#131a15;border-color:#263129}
+html[data-theme="dark"] .sres{background:#16211a;border-color:#263129}
+html[data-theme="dark"] .sres a{color:#e6ede7;border-color:#263129}
+html[data-theme="dark"] .sres a:hover,html[data-theme="dark"] .sres a.act{background:#1b2a20}
+html[data-theme="dark"] .sres .tag{background:#1b2a20;color:#8fd79f}
+html[data-theme="dark"] .sico{color:#8fd79f}
+/* --- الأسئلة الشائعة --- */
+details.faq{background:#fff;border:1px solid #e7e2d6;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details.faq summary{font-weight:800;cursor:pointer;color:var(--navy);font-size:17px}
+details.faq p{margin:8px 0 2px}
+html[data-theme="dark"] details.faq{background:#16211a;border-color:#263129}
+html[data-theme="dark"] details.faq summary{color:#cfe0d2}
+/* --- الطباعة --- */
+.print-head{display:none}
+@media print{
+  header,footer,.drawer,.backdrop,.toast,.racts,.burger,button,.searchbar{display:none!important}
+  body{background:#fff}
+  .calc-card{box-shadow:none;margin:0;animation:none}
+  input,select,textarea{border:none;padding:2px 0}
+  label{margin-top:8px}
+  .result{display:block!important}
+  .print-head{display:block;font-weight:900;font-size:20px;color:var(--green-dark);margin-bottom:8px}
+  section.block{padding:6px 0}
+}
+/* --- تجاوب الهاتف --- */
+@media (max-width:720px){
+  .hrow{flex-wrap:nowrap;gap:8px;padding:14px 0 12px}
+  .brand{font-size:19px;white-space:nowrap}
+  .brandmark{width:30px;height:30px}
+  .lang{height:40px;padding:0 12px;font-size:13px}
+  .theme-btn,.contact-ico{width:40px;height:40px}
+  .burger{width:40px;height:40px;padding:9px}
+  header nav{display:none}
+  header .cta{display:none}
+  .burger{display:block}
+  .lang{padding:3px 12px;font-size:14px}
+  .hero{padding:34px 0 78px}
+  .hero h1{font-size:29px;line-height:1.3}
+  .hero p{font-size:16px}
+  .trust span{font-size:12.5px;padding:3px 10px}
+  .calc-card{padding:18px 16px;margin-top:-56px}
+  section.block{padding:30px 0}
+  section.block h1{font-size:25px;line-height:1.6}
+  .grid{grid-template-columns:1fr}
+  .result table{display:block;overflow-x:auto}
+  table.conf{display:block;overflow-x:auto}
+  button.calc{width:100%}
+  .wrap{padding:0 14px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "حاسبة نهاية الخدمة — مستحقاتي", "url": "https://mustahqaty.com/calculators/end-of-service/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يُحسب بدل السكن والنقل في مكافأة نهاية الخدمة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يدخلان في الأجر الفعلي الذي تُبنى عليه المكافأة."}}, {"@type": "Question", "name": "استقلت بعد ثلاث سنوات، كم أستحق من مكافأة نهاية الخدمة؟", "acceptedAnswer": {"@type": "Answer", "text": "ثلث المكافأة المحسوبة بالمادة 84، وفق نسب المادة 85."}}]}]}</script></head>
+<body><div class="print-head">مستحقاتي — mustahqaty.com</div><header><div class="wrap hrow">
+<button class="burger" type="button" aria-label="القائمة" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
+<span class="brand"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6B3A"/><path d="M17 33.5l9.5 9.5L47 21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 51h30" stroke="#D9A62E" stroke-width="4" stroke-linecap="round"/></svg>مستحقاتي</span>
+<nav><a href="/calculators/">الحاسبات</a><a href="/guides/">شروحات الخدمات</a><a href="/salaries/">الرواتب</a><a href="/updates/">تحديثات النظام</a><a href="/about/">من نحن</a></nav>
+<a class="contact-ico" href="/suggest/" aria-label="تواصل معنا" title="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></a>
+<button class="theme-btn" type="button" aria-label="الوضع الليلي" title="الوضع الليلي" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+<button class="lang" type="button" onclick="langSoon()">English</button>
+<button class="cta" type="button" onclick="location.href='/calculators/end-of-service/'">ابدأ الحساب</button>
+</div></header>
+<div class="searchbar"><div class="wrap"><div class="sbox">
+<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
+<input id="mq-search" type="search" placeholder="ابحث في خدمات الموقع… جرّب: نهاية الخدمة، الإقامة، التقاعد" autocomplete="off" aria-label="بحث في خدمات الموقع">
+<div class="sres" id="mq-sres"></div>
+</div></div></div>
+<div class="backdrop" onclick="toggleMenu(false)"></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الموقع">
+<div class="dhead"><span class="dbrand"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6B3A"/><path d="M17 33.5l9.5 9.5L47 21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 51h30" stroke="#D9A62E" stroke-width="4" stroke-linecap="round"/></svg>مستحقاتي</span><button class="close" type="button" aria-label="إغلاق" onclick="toggleMenu(false)">×</button></div>
+<a href="/">الرئيسية</a>
+<p class="dsec">الحاسبات</p>
+<a class="sub" href="/calculators/end-of-service/">حاسبة نهاية الخدمة</a>
+<a class="sub" href="/calculators/net-salary/">حاسبة صافي الراتب</a>
+<a class="sub" href="/calculators/iqama/">حاسبة رسوم الإقامة والمرافقين</a>
+<a class="sub" href="/calculators/retirement/">حاسبة معاش التقاعد</a>
+<a class="sub" href="/calculators/settlement-review/">راجع تسويتك</a>
+<a class="sub" href="/calculators/overtime/">حاسبة أجر العمل الإضافي</a>
+<a class="sub" href="/calculators/date-converter/">محول التاريخ الهجري والميلادي</a>
+<a class="sub" href="/calculators/">كل الحاسبات</a>
+<p class="dsec">خدمات الموقع</p>
+<a href="/guides/">شروحات الخدمات</a>
+<a href="/salaries/">رواتب المهن</a>
+<a href="/updates/">تحديثات النظام</a>
+<a href="/suggest/">تواصل معنا</a>
+<a href="/conformance/">اختبار المطابقة</a>
+<a href="/about/">من نحن</a>
+</aside>
+<div class="toast" id="toast">النسخة الإنجليزية قيد الإعداد وستتوفر قريباً — English version coming soon</div>
+<script>
+function toggleMenu(open){document.body.classList.toggle('menu-open',open);}
+function langSoon(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function toggleTheme(){var h=document.documentElement;var d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'':'dark');try{localStorage.setItem('mq-theme',d?'':'dark');}catch(e){}}
+var MQ_INDEX=[
+{t:'حاسبة نهاية الخدمة',u:'/calculators/end-of-service/',tag:'حاسبة',k:'مكافأة نهاية الخدمة مستحقات ترك العمل استقالة فصل تعويض رصيد إجازات مهلة إشعار'},
+{t:'حاسبة صافي الراتب',u:'/calculators/net-salary/',tag:'حاسبة',k:'راتب راتبي رواتب صافي إجمالي تأمينات خصم استقطاع أجر'},
+{t:'حاسبة رسوم الإقامة والمرافقين',u:'/calculators/iqama/',tag:'حاسبة',k:'إقامة تجديد مرافقين تابعين مقابل مالي رسوم غرامة تأشيرة خروج وعودة منبه انتهاء صلاحية'},
+{t:'حاسبة معاش التقاعد',u:'/calculators/retirement/',tag:'حاسبة',k:'تقاعد معاش تأمينات تقاعد مبكر شيخوخة'},
+{t:'راجع تسويتك',u:'/calculators/settlement-review/',tag:'أداة',k:'تسوية تسويتي تسويه مراجعة فرق صاحب عمل حقوق مقارنة نهاية خدمة'},
+{t:'حاسبة أجر العمل الإضافي',u:'/calculators/overtime/',tag:'حاسبة',k:'إضافي أوفرتايم ساعات زيادة أجر عمل'},
+{t:'محول التاريخ الهجري والميلادي',u:'/calculators/date-converter/',tag:'أداة',k:'تاريخ هجري ميلادي تحويل أم القرى تقويم'},
+{t:'كل الحاسبات',u:'/calculators/',tag:'صفحة',k:'حاسبات أدوات خدمات'},
+{t:'شروحات الخدمات',u:'/guides/',tag:'صفحة',k:'شرح كيف تحسب أدلة خدمات'},
+{t:'شرح حساب مكافأة نهاية الخدمة',u:'/guides/end-of-service-calculation/',tag:'شرح',k:'شرح نهاية الخدمة مكافأة مواد نظام العمل'},
+{t:'شرح رسوم الإقامة والمقابل المالي',u:'/guides/iqama-fees/',tag:'شرح',k:'شرح إقامة رسوم مقابل مالي مرافقين'},
+{t:'شرح نظامي التأمينات القديم والجديد',u:'/guides/gosi-two-systems/',tag:'شرح',k:'تأمينات اجتماعية نظامين قديم جديد فئة انتقالية'},
+{t:'رواتب المهن في السعودية',u:'/salaries/',tag:'صفحة',k:'رواتب راتب مهن وظائف متوسط أجور سوق عمل'},
+{t:'تحديثات النظام وسجل التغييرات',u:'/updates/',tag:'صفحة',k:'تحديثات تغييرات نظام جديد'},
+{t:'تواصل معنا واقترح تطويراً',u:'/suggest/',tag:'صفحة',k:'تواصل اقتراح ملاحظة بريد'},
+{t:'اختبار المطابقة',u:'/conformance/',tag:'صفحة',k:'مطابقة اختبار تحقق حسابات'},
+{t:'من نحن',u:'/about/',tag:'صفحة',k:'عن الموقع مستحقاتي'},
+{t:'الصفحة الرئيسية',u:'/',tag:'صفحة',k:'رئيسية بداية'}
+];
+function mqNorm(s){return (s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();}
+function mqSearch(){
+  var inp=document.getElementById('mq-search'),box=document.getElementById('mq-sres');
+  if(!inp||!box){return;}
+  var q=mqNorm(inp.value);
+  if(!q){box.className='sres';box.innerHTML='';return;}
+  var words=q.split(' '),hits=[];
+  for(var i=0;i<MQ_INDEX.length;i++){var it=MQ_INDEX[i],hay=mqNorm(it.t+' '+it.k),ok=true;
+    for(var w=0;w<words.length;w++){if(hay.indexOf(words[w])===-1){ok=false;break;}}
+    if(ok){hits.push(it);}}
+  hits=hits.slice(0,8);
+  if(!hits.length){box.innerHTML='<div class="none">لا توجد خدمة مطابقة — جرّب كلمة أخرى مثل: إقامة، راتب، تقاعد</div>';box.className='sres show';return;}
+  var h='';
+  for(var j=0;j<hits.length;j++){h+='<a href="'+hits[j].u+'"'+(j===0?' class="act"':'')+'><span>'+hits[j].t+'</span><span class="tag">'+hits[j].tag+'</span></a>';}
+  box.innerHTML=h;box.className='sres show';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=document.getElementById('mq-search'),box=document.getElementById('mq-sres');
+  if(!inp||!box){return;}
+  inp.addEventListener('input',mqSearch);
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var f=box.querySelector('a');if(f){location.href=f.getAttribute('href');}}
+    if(e.key==='Escape'){box.className='sres';}
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.sbox')){box.className='sres';}});
+});
+function printResult(){window.print();}
+function shareWA(){var t=window._shareText||('حسبت نتيجتي في موقع مستحقاتي: '+location.href);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+function resultActs(){return '<div class="racts"><button type="button" onclick="printResult()">طباعة النتيجة أو حفظها</button><button type="button" onclick="shareWA()">مشاركة عبر واتساب</button></div>';}
+function downloadReminder() {
+  var v = document.getElementById('r-expiry').value;
+  if (!v) { alert('أدخل تاريخ انتهاء الإقامة أولاً.'); return; }
+  var dt = v.replace(/-/g, '');
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mustahaqaty//Iqama Reminder//AR',
+    'BEGIN:VEVENT', 'UID:iqama-' + dt + '@mustahqaty.com', 'DTSTAMP:' + dt + 'T090000',
+    'DTSTART;VALUE=DATE:' + dt, 'DTEND;VALUE=DATE:' + dt,
+    'SUMMARY:انتهاء الإقامة اليوم — جدّد فوراً إن لم تكن جددت',
+    'DESCRIPTION:تذكير من موقع مستحقاتي بانتهاء إقامتك. تأخير التجديد غرامته 500 ر.س أول مرة و1,000 ثاني مرة والإبعاد في الثالثة.',
+    'BEGIN:VALARM', 'TRIGGER:-P30D', 'ACTION:DISPLAY', 'DESCRIPTION:بقي 30 يوماً على انتهاء إقامتك — ابدأ التجديد', 'END:VALARM',
+    'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:بقي 7 أيام على انتهاء إقامتك', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'iqama-expiry-reminder.ics';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+</script>
+<div class="wrap"><section class="block">
+<h1>حاسبة نهاية الخدمة</h1>
+<div class="calc-card" style="margin-top:0"><form id="c-eos-form" onsubmit="return runEOS(event,'c-')">
+<div class="grid">
+<div><label>الأجر الأساسي (ر.س)</label><input type="number" id="c-w-basic" min="0" step="any" required></div>
+<div><label>بدل السكن (ر.س)</label><input type="number" id="c-w-housing" min="0" step="any" value="0"></div>
+<div><label>بدل النقل (ر.س)</label><input type="number" id="c-w-transport" min="0" step="any" value="0"></div>
+<div><label>بدلات أخرى (ر.س)</label><input type="number" id="c-w-other" min="0" step="any" value="0"></div>
+<div><label>تاريخ بداية العمل</label><input type="date" id="c-start" required></div>
+<div><label>تاريخ نهاية العمل</label><input type="date" id="c-end" required></div>
+<div><label>سبب انتهاء العلاقة</label><select id="c-reason">
+<option value="contract_end">انتهاء العقد أو مدته</option>
+<option value="mutual">اتفاق الطرفين</option>
+<option value="employer">إنهاء من صاحب العمل لسبب مشروع</option>
+<option value="resignation">استقالة</option>
+<option value="resignation_87">استقالة ضمن حالات المادة 87</option>
+<option value="worker_art81">ترك العمل لسبب من المادة 81</option>
+<option value="employer_art80">فسخ بالمادة 80</option>
+<option value="force_majeure">قوة قاهرة / إغلاق نهائي</option>
+<option value="probation">خلال فترة التجربة</option>
+</select></div>
+<div><label>نوع العقد</label><select id="c-ctype">
+<option value="indefinite">غير محدد المدة</option>
+<option value="fixed">محدد المدة</option>
+</select></div>
+<div><label>رصيد إجازات غير مستعمل (يوم)</label><input type="number" id="c-leave" min="0" step="any" value="0"></div>
+<div><label>الأشهر المتبقية من العقد (للعقد المحدد عند الإنهاء غير المشروع)</label><input type="number" id="c-remain" min="0" step="any" value="0"></div>
+</div>
+<div style="margin-top:10px">
+<label><input type="checkbox" id="c-unlawful" style="width:auto"> الإنهاء كان لسبب غير مشروع (تعويض المادة 77)</label>
+<label><input type="checkbox" id="c-nonotice" style="width:auto"> صاحب العمل لم يلتزم بمهلة الإشعار (المادتان 75 و76)</label>
+</div>
+<button class="calc" type="submit">احسب مستحقاتي</button>
+<div class="result" id="c-result"></div>
+</form></div>
+<h2>كيف حُسبت؟</h2>
+<p>تُحسب المكافأة على أساس الأجر الفعلي الأخير (الأساسي وجميع البدلات الثابتة) وفق المادة 84: نصف أجر شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر كامل عن كل سنة مما زاد، وتُستحق بنسبتها عن أجزاء السنة. عند الاستقالة تُطبق نسب المادة 85 (لا شيء قبل سنتين، الثلث من سنتين إلى خمس سنوات، الثلثان بعد خمس سنوات حتى عشر، والكاملة عند عشر سنوات فأكثر)، وتُستثنى حالات المادة 87 الثلاث فتُصرف كاملة، ولا مكافأة عند الفسخ بالمادة 80 أو في فترة التجربة.</p>
+<h2>الحالات الخاصة</h2>
+<p>ترك العمل لسبب من المادة 81 يحتفظ بالمكافأة كاملة. الإنهاء غير المشروع يعوَّض بالمادة 77 (بحد أدنى أجر شهرين). عدم التزام صاحب العمل بمهلة الإشعار يعوَّض بالمادتين 75 و76. ورصيد الإجازات غير المستعمل يُصرف بأجر فعلي بالمادتين 109 و111. وللعمالة المنزلية نظامها الخاص: أجر شهر عن كل أربع سنوات.</p>
+<h2>أسئلة شائعة</h2>
+<p><strong>هل يُحسب بدل السكن والنقل؟</strong> نعم، يدخلان في الأجر الفعلي الذي تُبنى عليه المكافأة.</p>
+<p><strong>استقلت بعد ثلاث سنوات، كم أستحق؟</strong> ثلث المكافأة المحسوبة بالمادة 84، وفق المادة 85.</p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026 · إصدار الخوارزمية: 0.1.1 · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات</a></p>
+</section></div>
+<script>
+/*
+ * محرك حساب مكافأة نهاية الخدمة — نظام العمل السعودي
+ * Mustahaqaty EOS engine — internal draft
+ * Version: 0.1.0 (2026-12-02) — pending official verification pass
+ *
+ * Rules implemented (Saudi Labor Law):
+ * - Art. 84: award = 0.5 month per year for the first 5 years + 1 month per
+ *   year after, on the LAST ACTUAL wage (basic + all allowances, Art. 2),
+ *   pro-rata for fractions of a year.
+ * - Art. 85 (resignation): <2y = 0; 2-<5y = 1/3; 5-<10y = 2/3; 10y+ = full.
+ * - Art. 87: full award despite resignation in the listed exception cases.
+ * - Art. 80: employer termination under Art. 80 = no award.
+ * - Art. 77 (unlawful termination): fixed-term = wages of remaining period;
+ *   indefinite = 15 days per year of service; minimum 2 months' wage either way.
+ * - Arts. 75/76: notice compensation = wage of the notice period when the
+ *   EMPLOYER ends the contract without observing it (verified 2026-12-02,
+ *   post-amendment text: employer's notice = 60 days for monthly-paid
+ *   workers, 30 days otherwise; the worker's own notice is 30 days).
+ * - Arts. 109/111: unused leave balance paid at actual wage (daily = wage/30).
+ * - Domestic workers regulation: 1 month's wage per 4 years of service.
+ *
+ * Conventions (documented, shown to the user in the UI):
+ * - Service duration is computed calendar-wise (years, months, days) and the
+ *   fraction converted at months/12 + days/360.
+ * - Daily wage = monthly actual wage / 30.
+ * - All amounts rounded to 2 decimals at line level.
+ */
+
+'use strict';
+
+var EOS_ENGINE_VERSION = '0.1.1';
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+/* Calendar duration between two ISO dates (yyyy-mm-dd), Gregorian.
+   Returns {years, months, days, decimal} with decimal = y + m/12 + d/360. */
+function serviceDuration(startISO, endISO) {
+  var s = new Date(startISO + 'T00:00:00Z');
+  var e = new Date(endISO + 'T00:00:00Z');
+  if (isNaN(s) || isNaN(e) || e < s) {
+    throw new Error('invalid dates');
+  }
+  var years = e.getUTCFullYear() - s.getUTCFullYear();
+  var months = e.getUTCMonth() - s.getUTCMonth();
+  var days = e.getUTCDate() - s.getUTCDate();
+  if (days < 0) {
+    months -= 1;
+    var prevMonth = new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), 0));
+    days += prevMonth.getUTCDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+  var decimal = years + months / 12 + days / 360;
+  return { years: years, months: months, days: days, decimal: decimal };
+}
+
+/* Art. 84 base award, in months of wage, for a decimal service length. */
+function baseAwardMonths(decimalYears) {
+  var first = Math.min(decimalYears, 5);
+  var rest = Math.max(decimalYears - 5, 0);
+  return first * 0.5 + rest * 1;
+}
+
+/* Art. 85 resignation fraction.
+   Verified wording (2026-12-02): <2y = 0; 2y to 5y inclusive = 1/3;
+   MORE than 5y and under 10y = 2/3; 10y or more = full.
+   Note the exact-5-years boundary: exactly 5 years still earns 1/3. */
+function resignationFraction(decimalYears) {
+  if (decimalYears < 2) return 0;
+  if (decimalYears <= 5) return 1 / 3;
+  if (decimalYears < 10) return 2 / 3;
+  return 1;
+}
+
+var REASONS = {
+  contract_end:   { fraction: 'full' },  // انتهاء العقد أو مدته
+  mutual:         { fraction: 'full' },  // اتفاق الطرفين
+  employer:       { fraction: 'full' },  // إنهاء من صاحب العمل لسبب مشروع
+  force_majeure:  { fraction: 'full' },  // قوة قاهرة / إغلاق نهائي
+  resignation_87: { fraction: 'full' },  // استقالة ضمن حالات المادة 87 (3 حالات فقط)
+  worker_art81:   { fraction: 'full' },  // ترك العمل لسبب من المادة 81
+  resignation:    { fraction: 'art85' }, // استقالة عادية
+  employer_art80: { fraction: 'zero' },  // فسخ بالمادة 80
+  probation:      { fraction: 'zero' }   // خلال فترة التجربة
+};
+
+/*
+ * input = {
+ *   workerType: 'regular' | 'domestic',
+ *   wage: { basic, housing, transport, other },   // last actual wage parts
+ *   startDate, endDate,                            // ISO yyyy-mm-dd
+ *   reason: one of REASONS keys,
+ *   contractType: 'fixed' | 'indefinite',
+ *   remainingMonths: number,      // fixed-term only, for Art. 77
+ *   unlawfulTermination: boolean, // adds Art. 77 compensation
+ *   noticeNotObserved: boolean,   // employer ended without notice (Arts. 75/76)
+ *   paidMonthly: boolean,         // default true (60-day notice)
+ *   unusedLeaveDays: number       // Arts. 109/111
+ * }
+ */
+function calculateEOS(input) {
+  var wageParts = input.wage || {};
+  var actualWage = (wageParts.basic || 0) + (wageParts.housing || 0) +
+                   (wageParts.transport || 0) + (wageParts.other || 0);
+  if (actualWage <= 0) throw new Error('wage must be positive');
+
+  var dur = serviceDuration(input.startDate, input.endDate);
+  var lines = [];
+  var assumptions = [];
+
+  function addLine(key, amount, article) {
+    lines.push({ key: key, amount: round2(amount), article: article });
+  }
+
+  var award = 0;
+  var awardMonths = 0;
+  var fractionApplied = 1;
+
+  if (input.workerType === 'domestic') {
+    // Domestic workers regulation: one month per 4 years, pro-rata.
+    awardMonths = dur.decimal / 4;
+    award = awardMonths * actualWage;
+    fractionApplied = 1;
+    assumptions.push('domestic_prorata');
+  } else {
+    awardMonths = baseAwardMonths(dur.decimal);
+    var base = awardMonths * actualWage;
+    var mode = (REASONS[input.reason] || {}).fraction || 'full';
+    if (mode === 'zero') fractionApplied = 0;
+    else if (mode === 'art85') fractionApplied = resignationFraction(dur.decimal);
+    else fractionApplied = 1;
+    award = base * fractionApplied;
+  }
+  addLine('eos_award', award, input.workerType === 'domestic' ? 'domestic_reg' : '84');
+
+  // Art. 77 — unlawful termination compensation (regular workers only).
+  var art77 = 0;
+  if (input.unlawfulTermination && input.workerType !== 'domestic') {
+    if (input.contractType === 'fixed') {
+      art77 = (input.remainingMonths || 0) * actualWage;
+    } else {
+      art77 = (15 / 30) * dur.decimal * actualWage;
+    }
+    art77 = Math.max(art77, 2 * actualWage); // statutory minimum: 2 months
+    addLine('art77_compensation', art77, '77');
+  }
+
+  // Arts. 75/76 — notice compensation when the employer did not observe it.
+  var notice = 0;
+  if (input.noticeNotObserved && input.workerType !== 'domestic') {
+    var noticeMonths = input.paidMonthly === false ? 1 : 2;
+    notice = noticeMonths * actualWage;
+    addLine('notice_compensation', notice, '75-76');
+  }
+
+  // Arts. 109/111 — unused leave balance.
+  var leave = 0;
+  if (input.unusedLeaveDays) {
+    leave = input.unusedLeaveDays * (actualWage / 30);
+    addLine('leave_balance', leave, '109-111');
+  }
+
+  var total = lines.reduce(function (sum, l) { return sum + l.amount; }, 0);
+
+  return {
+    engineVersion: EOS_ENGINE_VERSION,
+    actualWage: round2(actualWage),
+    duration: dur,
+    awardMonthsBase: round2(awardMonths * 100) / 100,
+    fractionApplied: fractionApplied,
+    lines: lines,
+    total: round2(total),
+    assumptions: assumptions
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    calculateEOS: calculateEOS,
+    serviceDuration: serviceDuration,
+    baseAwardMonths: baseAwardMonths,
+    resignationFraction: resignationFraction,
+    EOS_ENGINE_VERSION: EOS_ENGINE_VERSION
+  };
+}
+
+var LINE_LABELS = {
+  eos_award: 'مكافأة نهاية الخدمة',
+  art77_compensation: 'تعويض الإنهاء غير المشروع (م 77)',
+  notice_compensation: 'تعويض مهلة الإشعار (م 75 و76)',
+  leave_balance: 'أجر رصيد الإجازات (م 109 و111)'
+};
+function eosInput(p) {
+  function v(id) { return document.getElementById(p + id); }
+  return {
+    workerType: 'regular',
+    wage: { basic: +v('w-basic').value || 0, housing: +v('w-housing').value || 0,
+            transport: +v('w-transport').value || 0, other: +v('w-other').value || 0 },
+    startDate: v('start').value, endDate: v('end').value,
+    reason: v('reason').value, contractType: v('ctype').value,
+    remainingMonths: +v('remain').value || 0,
+    unlawfulTermination: v('unlawful').checked,
+    noticeNotObserved: v('nonotice').checked,
+    paidMonthly: true,
+    unusedLeaveDays: +v('leave').value || 0
+  };
+}
+function runEOS(ev, p) {
+  ev.preventDefault();
+  try {
+    var r = calculateEOS(eosInput(p));
+    var rows = r.lines.map(function (l) {
+      return '<tr><td>' + LINE_LABELS[l.key] + '</td><td>' + l.amount.toLocaleString('en-US') + ' ر.س</td></tr>';
+    }).join('');
+    var box = document.getElementById(p + 'result');
+    box.style.display = 'block';
+    box.classList.add('show');
+    window._shareText = 'حسبت مستحقات نهاية خدمتي في موقع مستحقاتي: الإجمالي المستحق ' + r.total.toLocaleString('en-US') + ' ر.س — ' + location.href;
+    box.innerHTML = '<p>مدة الخدمة: ' + r.duration.years + ' سنة و' + r.duration.months +
+      ' شهر و' + r.duration.days + ' يوم · الأجر الفعلي: ' + r.actualWage.toLocaleString('en-US') + ' ر.س</p>' +
+      '<table>' + rows + '</table>' +
+      '<p class="total">الإجمالي المستحق: ' + r.total.toLocaleString('en-US') + ' ر.س</p>' +
+      '<p class="small">حساب تقديري مبني على نظام العمل السعودي — إصدار الخوارزمية ' + r.engineVersion +
+      '. الرقم الملزم هو تسوية صاحب العمل الموثقة ومراجعة الجهات المختصة.</p>' + resultActs();
+  } catch (e) {
+    alert('تحقق من المدخلات: التاريخ والأجر مطلوبان بصورة صحيحة.');
+  }
+  return false;
+}
+</script><footer><div class="wrap">
+<p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
+<p class="small">موقع مستقل لا يتبع أي جهة حكومية، والأرقام الملزمة هي الصادرة من الجهات الرسمية.</p>
+<p class="small"><a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a></p>
+<p class="small">تواصل معنا: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
+</div></footer></body></html>
