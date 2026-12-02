@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة صافي الراتب | مستحقاتي</title>
+<meta name="description" content="المرجع السعودي لحساب مستحقات العمل والرواتب">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B6B3A;--green-dark:#084D2A;--navy:#0F2B46;--gold:#D9A62E;--bg:#FAF7F0;--ink:#1c2733}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Almarai',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+h1,h2,h3,.brand{font-family:'Almarai',sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2d6;z-index:10}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hrow{display:flex;align-items:center;gap:22px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:900;font-size:26px;color:var(--green-dark)}
+nav a{color:var(--navy);text-decoration:none;margin-inline-start:16px;font-weight:600}
+.lang{margin-inline-start:auto;border:1.5px solid var(--green);color:var(--green-dark);background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;cursor:pointer}
+.cta{background:var(--gold);color:#231a02;border:none;border-radius:999px;padding:8px 20px;font-weight:800;cursor:pointer}
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:56px 0 90px}
+.hero h1{font-size:44px;font-weight:900;margin:0 0 10px}
+.hero h1 .gold{color:var(--gold)}
+.hero p{max-width:640px;font-size:18px;opacity:.94}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:14px}
+.calc-card{background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(8,40,22,.28);padding:26px;margin-top:-64px;color:var(--ink)}
+.calc-card h2{margin-top:0;color:var(--green-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #d8d2c2;border-radius:10px;font:inherit;margin-top:4px;background:#fff}
+button.calc{background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+.result{margin-top:18px;border-top:2px dashed #e3ddcc;padding-top:14px;display:none}
+.result table{width:100%;border-collapse:collapse}
+.result td,.result th{padding:6px 4px;border-bottom:1px solid #eee7d3;text-align:start}
+.result .total{font-size:20px;font-weight:900;color:var(--green-dark)}
+section.block{padding:44px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;color:var(--navy)}
+.card a{color:var(--green-dark);font-weight:700}
+section.block a{color:var(--green-dark);font-weight:600}
+footer{background:var(--navy);color:#dfe7ee;padding:40px 0;margin-top:30px}
+footer a{color:#fff}
+.small{font-size:13px;opacity:.85}
+.flag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:8px;padding:2px 8px;font-size:12.5px}
+table.conf{width:100%;border-collapse:collapse;background:#fff}
+table.conf td,table.conf th{border:1px solid #e7e2d6;padding:8px 10px;text-align:start}
+.diag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:10px;padding:10px 14px;margin-top:8px}
+.ok{color:var(--green-dark);font-weight:800}
+.bad{color:#a33;font-weight:800}
+</style></head>
+<body><header><div class="wrap hrow">
+<span class="brand">مستحقاتي</span>
+<nav><a href="/calculators/">الحاسبات</a><a href="/guides/">شروحات الخدمات</a><a href="/salaries/">الرواتب</a><a href="/updates/">تحديثات النظام</a><a href="/about/">من نحن</a></nav>
+<button class="lang" type="button">English</button>
+<button class="cta" type="button" onclick="location.href='/calculators/end-of-service/'">ابدأ الحساب</button>
+</div></header>
+<div class="wrap"><section class="block">
+<h1>حاسبة صافي الراتب</h1>
+<div class="calc-card" style="margin-top:0"><form onsubmit="return runNet(event)">
+<div class="grid">
+<div><label>الأجر الأساسي (ر.س)</label><input type="number" id="n-basic" min="0" step="any" required></div>
+<div><label>بدل السكن (ر.س)</label><input type="number" id="n-housing" min="0" step="any" value="0"></div>
+<div><label>بدل النقل (ر.س)</label><input type="number" id="n-transport" min="0" step="any" value="0"></div>
+<div><label>بدلات أخرى (ر.س)</label><input type="number" id="n-other" min="0" step="any" value="0"></div>
+<div><label>الجنسية</label><select id="n-nat">
+<option value="saudi">سعودي</option><option value="non_saudi">غير سعودي</option></select></div>
+<div><label>نظام التأمينات (للسعودي)</label><select id="n-track">
+<option value="old">المشتركون قبل 3 يوليو 2024</option>
+<option value="new">النظام الجديد (م/273)</option></select></div>
+<div><label>السنة</label><input type="number" id="n-year" min="2024" max="2035" value="2026"></div>
+<div><label>الشهر</label><input type="number" id="n-month" min="1" max="12" value="12"></div>
+</div>
+<button class="calc" type="submit">احسب الصافي</button>
+<div class="result" id="n-result"></div>
+</form></div>
+<h2>كيف حُسبت؟</h2>
+<p>الأجر الخاضع لاشتراك التأمينات هو الأجر الأساسي + بدل السكن، بسقف 45,000 ر.س شهرياً. المشترك السعودي في النظام السابق يتحمل 9.75% (معاشات 9% + ساند 0.75%)، وصاحب العمل 11.75% (معاشات 9% + أخطار مهنية 2% + ساند 0.75%). وفي النظام الجديد ترتفع نسبة المعاشات تدريجياً على الطرفين من 9% حتى 11% بحلول يوليو 2028 — والنسبة الجارية تُحسب بتاريخ السنة والشهر اللذين تدخلهما. غير السعودي لا يتحمل استقطاعاً، ويتحمل صاحب عمله 2% أخطاراً مهنية.</p>
+<h2>أخطاء شائعة نصححها</h2>
+<p>الاستقطاع لا يكون من كامل الراتب الإجمالي بل من الأجر الخاضع فقط (الأساسي + السكن). ونسبة 9% وحدها ليست كامل استقطاع العامل — يضاف إليها ساند 0.75%.</p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026 · إصدار الخوارزمية: 0.2.0 · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات</a></p>
+</section></div>
+<script>
+/*
+ * محرك صافي الراتب — التأمينات الاجتماعية السعودية (GOSI)
+ * Mustahaqaty net-salary engine — internal draft
+ * Version: 0.2.0 (2026-12-02) — new-track schedule corrected to the
+ * confirmed effective dates (verification-pass-2, GOSI gradual-increase
+ * guide + Royal Decree M/273): 9% from 3 Jul 2024, 9.5% from 1 Jul 2025,
+ * 10% from 1 Jul 2026, 10.5% from 1 Jul 2027, 11% from 1 Jul 2028
+ * (each side). Current rate at the reference date (Dec 2026) = 10%.
+ *
+ * Verified in verification-pass-1 (2026-12-02, official GOSI awareness site):
+ * - Old track (subscribers before 3 Jul 2024): pension 9% employee + 9%
+ *   employer; occupational hazards 2% employer; SANED 1.5% split equally
+ *   (0.75% + 0.75%). Total wedge 21.5%.
+ * - New track (new entrants under Royal Decree M/273): pension rises
+ *   gradually 9% -> 11% on EACH side; hazards 2% and SANED 1.5%
+ *   unchanged. Schedule confirmed in verification-pass-2.
+ * - Non-Saudi employees: no employee deduction; employer pays hazards 2%.
+ *
+ * Subscription wage = basic + housing allowance, capped at SUBSCRIPTION_CAP
+ * (45,000 SAR — confirmed in verification-pass-2, Art. 8 of M/273).
+ * Net salary = gross package - employee deductions.
+ */
+
+'use strict';
+
+var NET_ENGINE_VERSION = '0.2.0';
+var SUBSCRIPTION_CAP = 45000;
+var SANED_EACH = 0.0075;
+var HAZARDS_EMPLOYER = 0.02;
+
+/* Confirmed schedule for the new-track pension rate (each side),
+   by effective date — verification-pass-2 (GOSI guide + M/273). */
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function newTrackPensionRate(year, month) {
+  var m = month || 1;
+  if (year < 2025 || (year === 2025 && m < 7)) return 0.09;
+  if (year === 2025 || (year === 2026 && m < 7)) return 0.095;
+  if (year === 2026 || (year === 2027 && m < 7)) return 0.10;
+  if (year === 2027 || (year === 2028 && m < 7)) return 0.105;
+  return 0.11;
+}
+
+/*
+ * input = {
+ *   basic, housing, transport, other,   // gross package parts (monthly)
+ *   nationality: 'saudi' | 'non_saudi',
+ *   track: 'old' | 'new',               // Saudi only
+ *   year: number                        // for the new-track schedule
+ * }
+ */
+function calculateNetSalary(input) {
+  var basic = input.basic || 0;
+  var housing = input.housing || 0;
+  var gross = basic + housing + (input.transport || 0) + (input.other || 0);
+  if (gross <= 0) throw new Error('salary must be positive');
+
+  var subscriptionWage = Math.min(basic + housing, SUBSCRIPTION_CAP);
+  var lines = [];
+  var employeeTotal = 0;
+  var employerTotal = 0;
+
+  function line(key, who, rate, amount) {
+    lines.push({ key: key, who: who, rate: rate, amount: round2(amount) });
+    if (who === 'employee') employeeTotal += amount; else employerTotal += amount;
+  }
+
+  if (input.nationality === 'saudi') {
+    var pensionRate = input.track === 'new'
+      ? newTrackPensionRate(input.year || 2026, input.month || 1)
+      : 0.09;
+    line('pension_employee', 'employee', pensionRate, subscriptionWage * pensionRate);
+    line('saned_employee', 'employee', SANED_EACH, subscriptionWage * SANED_EACH);
+    line('pension_employer', 'employer', pensionRate, subscriptionWage * pensionRate);
+    line('hazards_employer', 'employer', HAZARDS_EMPLOYER, subscriptionWage * HAZARDS_EMPLOYER);
+    line('saned_employer', 'employer', SANED_EACH, subscriptionWage * SANED_EACH);
+  } else {
+    line('hazards_employer', 'employer', HAZARDS_EMPLOYER, subscriptionWage * HAZARDS_EMPLOYER);
+  }
+
+  return {
+    engineVersion: NET_ENGINE_VERSION,
+    gross: round2(gross),
+    subscriptionWage: round2(subscriptionWage),
+    lines: lines,
+    employeeDeductions: round2(employeeTotal),
+    employerContributions: round2(employerTotal),
+    net: round2(gross - employeeTotal),
+    employerTotalCost: round2(gross + employerTotal)
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    calculateNetSalary: calculateNetSalary,
+    newTrackPensionRate: newTrackPensionRate,
+    NET_ENGINE_VERSION: NET_ENGINE_VERSION
+  };
+}
+
+var NET_LABELS = {
+  pension_employee: 'اشتراك المعاشات — يتحمله العامل',
+  saned_employee: 'ساند — يتحمله العامل',
+  pension_employer: 'اشتراك المعاشات — يتحمله صاحب العمل',
+  hazards_employer: 'الأخطار المهنية — يتحملها صاحب العمل',
+  saned_employer: 'ساند — يتحمله صاحب العمل'
+};
+function runNet(ev) {
+  ev.preventDefault();
+  function v(id) { return document.getElementById(id); }
+  try {
+    var r = calculateNetSalary({
+      basic: +v('n-basic').value || 0, housing: +v('n-housing').value || 0,
+      transport: +v('n-transport').value || 0, other: +v('n-other').value || 0,
+      nationality: v('n-nat').value, track: v('n-track').value,
+      year: +v('n-year').value || 2026, month: +v('n-month').value || 1
+    });
+    var rows = r.lines.map(function (l) {
+      return '<tr><td>' + NET_LABELS[l.key] + ' (' + (l.rate * 100) + '%)</td><td>' + l.amount.toLocaleString('en-US') + ' ر.س</td></tr>';
+    }).join('');
+    var box = v('n-result');
+    box.style.display = 'block';
+    box.innerHTML = '<p>الأجر الخاضع للاشتراك (الأساسي + السكن، بسقف 45,000): ' + r.subscriptionWage.toLocaleString('en-US') +
+      ' ر.س · الإجمالي قبل الاستقطاع: ' + r.gross.toLocaleString('en-US') + ' ر.س</p><table>' + rows + '</table>' +
+      '<p class="total">صافي الراتب: ' + r.net.toLocaleString('en-US') + ' ر.س</p>' +
+      '<p class="small">تكلفة صاحب العمل الكلية: ' + r.employerTotalCost.toLocaleString('en-US') + ' ر.س · إصدار الخوارزمية ' + r.engineVersion + '</p>';
+  } catch (e) { alert('تحقق من المدخلات.'); }
+  return false;
+}
+</script><footer><div class="wrap">
+<p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
+<p class="small">موقع مستقل لا يتبع أي جهة حكومية، والأرقام الملزمة هي الصادرة من الجهات الرسمية.</p>
+<p class="small"><a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a></p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
+</div></footer></body></html>
