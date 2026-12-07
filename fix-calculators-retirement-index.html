@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة معاش التقاعد | مستحقاتي</title>
+<meta name="description" content="المرجع السعودي لحساب مستحقات العمل والرواتب">
+<meta name="theme-color" content="#0B6B3A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="ar" href="https://mustahqaty.com/calculators/retirement/"><link rel="alternate" hreflang="en" href="https://mustahqaty.com/en/calculators/retirement/"><link rel="alternate" hreflang="ur" href="https://mustahqaty.com/ur/calculators/retirement/"><link rel="alternate" hreflang="x-default" href="https://mustahqaty.com/calculators/retirement/">
+<!-- Google tag (gtag.js) — GA4 Mustahaqaty G-KRP7QVPXD2 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KRP7QVPXD2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KRP7QVPXD2');
+</script>
+<script>try{var _t=localStorage.getItem('mq-theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B6B3A;--green-dark:#084D2A;--navy:#0F2B46;--gold:#D9A62E;--bg:#FAF7F0;--ink:#1c2733}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Almarai',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+h1,h2,h3,.brand{font-family:'Almarai',sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2d6;z-index:10;box-shadow:0 10px 26px rgba(8,40,22,.07)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hrow{display:flex;align-items:center;gap:22px;padding:18px 0 16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:26px;color:var(--green-dark)}
+nav a{color:var(--navy);text-decoration:none;margin-inline-start:16px;font-weight:700;font-size:17px}
+.lang{border:1px solid #e3ddcc;color:var(--green-dark);background:#f7f3e8;border-radius:16px;padding:0 18px;height:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.langwrap{position:relative;display:inline-flex}
+.langmenu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:150px;background:#fff;border:1px solid #e3ddcc;border-radius:14px;box-shadow:0 10px 30px rgba(8,40,22,.16);display:none;z-index:70;overflow:hidden;padding:4px}
+.langmenu a{display:block;padding:10px 14px;color:var(--navy);text-decoration:none;font-weight:700;border-radius:9px}
+.langmenu a:hover{background:#f7f3e8}
+.langmenu a[aria-current="true"]{color:var(--green-dark);background:#eef5ee}
+.langwrap.open .langmenu{display:block}
+html[data-theme="dark"] .langmenu{background:#1a241c;border-color:#263129}
+html[data-theme="dark"] .langmenu a{color:#e6ede7}
+html[data-theme="dark"] .langmenu a:hover{background:#263129}
+html[data-theme="dark"] .langmenu a[aria-current="true"]{color:#8fd79f;background:#223026}
+.contact-ico{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e3ddcc;border-radius:16px;color:var(--green-dark);text-decoration:none;flex:none;background:#f7f3e8;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.contact-ico svg{width:21px;height:21px}
+.cta{background:var(--green);color:#fff;border:none;border-radius:999px;padding:0 22px;height:44px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(8,40,22,.08)}
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:72px 0;text-align:center}
+.hero h1{font-size:54px;font-weight:900;margin:0 0 12px;line-height:1.3}
+.hero h1 .gold{color:var(--gold)}
+.hero p{max-width:680px;font-size:19px;opacity:.88;margin-inline:auto}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:14px}
+.calc-card{background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(8,40,22,.28);padding:32px;margin-top:24px;color:var(--ink)}
+.calc-card h2{margin-top:0;color:var(--green-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #d8d2c2;border-radius:12px;font:inherit;margin-top:4px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(11,107,58,.15)}
+button.calc{background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+.result{margin-top:18px;border-top:2px dashed #e3ddcc;padding-top:14px;display:none}
+.result table{width:100%;border-collapse:collapse}
+.result td,.result th{padding:6px 4px;border-bottom:1px solid #eee7d3;text-align:start}
+.result .total{font-size:20px;font-weight:900;color:var(--green-dark)}
+section.block{padding:76px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e7e2d6;border-radius:16px;padding:28px;box-shadow:0 6px 18px rgba(8,40,22,.05)}
+.card h3{margin:0 0 6px;color:var(--navy)}
+.card a{color:var(--green-dark);font-weight:700}
+a.card{display:block;text-decoration:none;color:inherit}
+section.block a.card{color:inherit;font-weight:inherit}
+a.card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+section.block a{color:var(--green-dark);font-weight:600}
+footer{background:var(--navy);color:#dfe7ee;padding:44px 0 0;margin-top:30px;position:relative;overflow:hidden}
+footer a{color:#fff}
+.small{font-size:13px;opacity:.85}
+.flag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:8px;padding:2px 8px;font-size:12.5px}
+table.conf{width:100%;border-collapse:collapse;background:#fff}
+table.conf td,table.conf th{border:1px solid #e7e2d6;padding:8px 10px;text-align:start}
+.diag{background:#fdf3d7;border:1px solid #e5cf8a;border-radius:10px;padding:10px 14px;margin-top:8px}
+.ok{color:var(--green-dark);font-weight:800}
+.bad{color:#a33;font-weight:800}
+html,body{overflow-x:hidden}
+img,table{max-width:100%}
+/* --- Mobile side menu (hamburger) --- */
+.burger{display:none;background:#f7f3e8;border:1px solid #e3ddcc;border-radius:16px;width:44px;height:44px;cursor:pointer;padding:11px 11px;flex:none;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.burger span{display:block;height:2.5px;background:var(--green-dark);border-radius:3px;margin:4.5px 0}
+.backdrop{position:fixed;inset:0;background:rgba(10,25,18,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;inset-inline-start:0;width:290px;max-width:84vw;height:100dvh;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:18px 20px 30px;box-shadow:0 0 40px rgba(0,0,0,.25)}
+html[dir="rtl"] .drawer{transform:translateX(105%)}
+body.menu-open .drawer{transform:translateX(0)!important}
+body.menu-open .backdrop{opacity:1;pointer-events:auto}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer .dbrand{font-weight:900;font-size:24px;color:var(--green-dark)}
+.drawer .close{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;background:#f7f3e8;border:1.5px solid #e3ddcc;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:var(--green-dark);box-shadow:0 2px 6px rgba(8,40,22,.06)}
+.drawer a{display:block;color:var(--navy);text-decoration:none;font-weight:700;padding:9px 2px;border-bottom:1px solid #f0ebdb}
+.drawer a.sub{font-weight:600;padding-inline-start:16px;font-size:15px}
+.drawer .dsec{margin:14px 0 2px;font-size:13px;font-weight:800;color:var(--green-dark)}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:0 auto;width:fit-content;max-width:88vw;background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;text-align:center}
+.toast.show{opacity:1}
+/* --- Brand mark, icons and result buttons --- */
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brandmark{width:36px;height:36px;flex:none}
+.dbrand{display:inline-flex;align-items:center;gap:8px}
+.card .ico{width:50px;height:50px;color:var(--green);margin-bottom:10px;background:#eef5ee;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.card .ico svg{width:26px;height:26px}
+.brandmark{filter:drop-shadow(0 3px 5px rgba(8,40,22,.18))}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e3ddcc;border-radius:16px;color:var(--green-dark);background:#f7f3e8;cursor:pointer;flex:none;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+.theme-btn svg{width:20px;height:20px}
+.racts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.racts button{background:#fff;border:1.5px solid var(--green);color:var(--green-dark);border-radius:999px;padding:7px 18px;font-weight:800;cursor:pointer;font:inherit;font-size:14.5px}
+.stackbar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 4px;background:#eee7d3}
+.stackbar div{height:100%}
+.stackleg{font-size:13px;margin:2px 0 8px}
+/* --- Comparison tools and retirement countdown --- */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.duo .subcard{background:#fff;border:1px solid #e7e2d6;border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(8,40,22,.05)}
+html[data-theme="dark"] .duo .subcard{background:#16211a;border-color:#263129}
+.progress{height:20px;border-radius:999px;background:#eee7d3;overflow:hidden;margin:10px 0 6px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s ease}
+html[data-theme="dark"] .progress{background:#263129}
+.verdict{font-size:19px;font-weight:900;color:var(--green-dark)}
+html[data-theme="dark"] .verdict{color:#8fd79f}
+/* --- Trust stats strip --- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:20px 16px;text-align:center}
+.stat-n{display:block;font-size:24px;font-weight:900;color:var(--green-dark);line-height:1.5}
+.stat-l{display:block;font-size:14px;margin-top:4px}
+html[data-theme="dark"] .stat{background:#16211a;border-color:#263129}
+html[data-theme="dark"] .stat-n{color:#8fd79f}
+/* --- Green result band and two-column calculator layout --- */
+.rband{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;font-weight:900;font-size:19px;padding:16px 20px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.rband::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 10px,transparent 10px 22px);pointer-events:none}
+.rband .ramt{display:block;font-size:31px;margin-top:2px}
+.rplaceholder{opacity:.75}
+@media (min-width:900px){
+  .calc-card.split{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .calc-card.split h2{grid-column:1/-1}
+  .calc-card.split .result{display:block;grid-column:2;margin-top:0;border-top:none;background:#fff;border:1px solid #e7e2d6;border-radius:16px;padding:20px;box-shadow:0 10px 26px rgba(8,40,22,.07)}
+  html[data-theme="dark"] .calc-card.split .result{background:#10160f;border-color:#263129}
+  .calc-card.split-tall>p:first-child{grid-column:1/-1}
+  .calc-card.split-tall .result{grid-row:2/span 2}
+  .calc-card.split>p.small{grid-column:1/-1}
+}
+/* --- Footer source badges and watermark --- */
+.srcbadges{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+.srcbadges span{border:1px solid rgba(255,255,255,.35);color:#eaf2ec;border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:700}
+.watermark{font-size:clamp(84px,17vw,180px);font-weight:900;line-height:.95;text-align:center;color:rgba(255,255,255,.05);user-select:none;pointer-events:none;margin-top:4px}
+/* --- Light animations --- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.calc-card{animation:rise .45s ease both}
+.result.show{animation:rise .35s ease both}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(8,40,22,.10)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* --- Dark mode --- */
+html[data-theme="dark"] body{background:#0d130f;color:#e6ede7}
+html[data-theme="dark"] header{background:#131a15;border-color:#263129}
+html[data-theme="dark"] nav a{color:#cfe0d2}
+html[data-theme="dark"] .calc-card,html[data-theme="dark"] .card{background:#16211a;color:#e6ede7;border-color:#263129;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1712;color:#e6ede7;border-color:#33453a}
+html[data-theme="dark"] .drawer{background:#131a15}
+html[data-theme="dark"] .drawer a{color:#e6ede7;border-color:#263129}
+html[data-theme="dark"] .lang,html[data-theme="dark"] .contact-ico,html[data-theme="dark"] .burger,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .racts button{background:#1a241c;color:#8fd79f;border-color:#263129}
+html[data-theme="dark"] .card .ico{background:#1b2a20}
+html[data-theme="dark"] header{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html[data-theme="dark"] .burger span{background:#8fd79f}
+html[data-theme="dark"] .result{border-color:#33453a}
+html[data-theme="dark"] .result td,html[data-theme="dark"] .result th,html[data-theme="dark"] table.conf td,html[data-theme="dark"] table.conf th{border-color:#263129}
+html[data-theme="dark"] table.conf{background:#16211a}
+html[data-theme="dark"] section.block a,html[data-theme="dark"] .card a{color:#8fd79f}
+html[data-theme="dark"] section.block a.card{color:#e6ede7}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .calc-card h2,html[data-theme="dark"] .card h3,html[data-theme="dark"] .result .total,html[data-theme="dark"] .ok{color:#8fd79f}
+html[data-theme="dark"] .drawer .dsec,html[data-theme="dark"] .drawer .dbrand{color:#8fd79f}
+html[data-theme="dark"] .diag,html[data-theme="dark"] .flag{background:#2a2410;border-color:#6b5a1e;color:#f0d98c}
+html[data-theme="dark"] .stackbar{background:#263129}
+/* --- Site search --- */
+.searchbar{background:#fff;border-bottom:1px solid transparent;padding:0;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+body.search-open .searchbar{max-height:110px;padding:12px 0;border-bottom-color:#e7e2d6;overflow:visible}
+.dctrl{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 2px;margin-top:10px;border-top:1px solid #f0ebdb}
+.dctrl button,.dctrl a{flex:1 1 30%;text-align:center;background:#f7f3e8;border:1px solid #e3ddcc;border-radius:14px;padding:9px 4px;font:inherit;font-size:14.5px;font-weight:700;color:var(--green-dark);text-decoration:none;cursor:pointer;white-space:nowrap}
+.drawer .dctrl a{border-bottom:1px solid #e3ddcc}
+html[data-theme="dark"] .dctrl{border-top-color:#263129}
+html[data-theme="dark"] .dctrl button,html[data-theme="dark"] .dctrl a{background:#1a241c;border-color:#263129;color:#8fd79f}
+.sbox{position:relative;max-width:780px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.sclose{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #e3ddcc;background:#f7f3e8;color:var(--green-dark);font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(8,40,22,.05)}
+html[data-theme="dark"] .sclose{background:#1a241c;border-color:#263129;color:#8fd79f}
+html[data-theme="dark"] .drawer .close{background:#1a241c;border-color:#263129;color:#8fd79f}
+.sbox input{flex:1;min-width:0;padding:13px 18px;padding-inline-start:48px;border:1.5px solid #b9d6c0;border-radius:999px;font-size:16.5px;background:#fff;margin-top:0;box-shadow:0 4px 14px rgba(8,40,22,.06)}
+.sbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,166,46,.25)}
+.sico{position:absolute;inset-inline-start:17px;top:15px;width:21px;height:21px;color:var(--green-dark);pointer-events:none}
+.sres{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:1px solid #e7e2d6;border-radius:14px;box-shadow:0 18px 40px rgba(8,40,22,.18);overflow:hidden;display:none;z-index:30;text-align:start}
+.sres.show{display:block}
+.sres a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid #f0ebdb;font-weight:600}
+.sres a:last-child{border-bottom:none}
+.sres a:hover,.sres a.act{background:#f4f1e6}
+.sres .tag{font-size:12px;color:var(--green-dark);font-weight:800;white-space:nowrap;background:#eef5ee;border-radius:999px;padding:2px 10px}
+.sres .none{padding:12px 16px;color:#777}
+html[data-theme="dark"] .searchbar{background:#131a15;border-color:#263129}
+html[data-theme="dark"] .sres{background:#16211a;border-color:#263129}
+html[data-theme="dark"] .sres a{color:#e6ede7;border-color:#263129}
+html[data-theme="dark"] .sres a:hover,html[data-theme="dark"] .sres a.act{background:#1b2a20}
+html[data-theme="dark"] .sres .tag{background:#1b2a20;color:#8fd79f}
+html[data-theme="dark"] .sico{color:#8fd79f}
+/* --- FAQ --- */
+details.faq{background:#fff;border:1px solid #e7e2d6;border-radius:14px;padding:16px 20px;margin-bottom:12px;box-shadow:0 4px 14px rgba(8,40,22,.04)}
+details.faq summary{font-weight:800;cursor:pointer;color:var(--navy);font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:26px;font-weight:900;color:var(--green);line-height:1;flex:none}
+details.faq[open ] summary::after{content:"−"}
+details.faq p{margin:8px 0 2px}
+html[data-theme="dark"] details.faq{background:#16211a;border-color:#263129}
+html[data-theme="dark"] details.faq summary{color:#cfe0d2}
+/* --- Print --- */
+.print-head{display:none}
+@media print{
+  header,footer,.drawer,.backdrop,.toast,.racts,.burger,button,.searchbar{display:none!important}
+  body{background:#fff}
+  .calc-card{box-shadow:none;margin:0;animation:none}
+  input,select,textarea{border:none;padding:2px 0}
+  label{margin-top:8px}
+  .result{display:block!important}
+  .print-head{display:block;font-weight:900;font-size:20px;color:var(--green-dark);margin-bottom:8px}
+  section.block{padding:6px 0}
+}
+/* --- Mobile responsiveness --- */
+@media (min-width:721px){.hrow{gap:12px}nav a{margin-inline-start:9px}}
+@media (max-width:720px){
+  .hrow{flex-wrap:nowrap;gap:8px;padding:14px 0 12px}
+  .brand{font-size:19px;white-space:nowrap}
+  .brandmark{width:30px;height:30px}
+  .lang{height:40px;padding:0 12px;font-size:13px}
+  .theme-btn,.contact-ico{width:40px;height:40px}
+  .burger{width:40px;height:40px;padding:9px}
+  header nav{display:none}
+  header .hctl{display:none}
+  header .cta{display:none}
+  .burger{display:block}
+  .lang{padding:3px 12px;font-size:14px}
+  .hero{padding:40px 0 44px}
+  .hero h1{font-size:32px;line-height:1.3}
+  .hero p{font-size:16px}
+  .trust span{font-size:12.5px;padding:3px 10px}
+  .calc-card{padding:20px 16px;margin-top:20px}
+  section.block{padding:48px 0}
+  section.block h1{font-size:25px;line-height:1.6}
+  .grid{grid-template-columns:1fr}
+  .result table{display:block;overflow-x:auto}
+  table.conf{display:block;overflow-x:auto}
+  button.calc{width:100%}
+  .wrap{padding:0 14px}
+}
+</style></head>
+<body><div class="print-head">مستحقاتي — mustahqaty.com</div><header><div class="wrap hrow">
+<button class="burger" type="button" aria-label="القائمة" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
+<span class="brand"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6B3A"/><path d="M17 33.5l9.5 9.5L47 21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 51h30" stroke="#D9A62E" stroke-width="4" stroke-linecap="round"/></svg>مستحقاتي</span>
+<nav><a href="/calculators/">الحاسبات</a><a href="/guides/">شروحات الخدمات</a><a href="/salaries/">الرواتب</a><a href="/updates/">تحديثات النظام</a><a href="/about/">من نحن</a></nav>
+<a class="contact-ico hctl" href="/suggest/" aria-label="تواصل معنا" title="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></a>
+<button class="theme-btn hctl" type="button" aria-label="الوضع الليلي" title="الوضع الليلي" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+<div class="langwrap hctl"><button class="lang" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleLang(event)">اللغة <span aria-hidden="true">▾</span></button><div class="langmenu" role="menu"><a href="/calculators/retirement/" aria-current="true">العربية</a><a href="/en/calculators/retirement/">English</a><a href="/ur/calculators/retirement/">اردو</a></div></div>
+<button class="cta" type="button" onclick="location.href='/calculators/end-of-service/'">احسب مكافأتك</button>
+<button class="theme-btn search-btn" type="button" aria-label="بحث في خدمات الموقع" title="بحث في خدمات الموقع" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg></button>
+</div></header>
+<div class="searchbar"><div class="wrap"><div class="sbox">
+<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
+<input id="mq-search" type="search" placeholder="ابحث في خدمات الموقع…" autocomplete="off" aria-label="بحث في خدمات الموقع">
+<button class="sclose" type="button" aria-label="إغلاق البحث" title="إغلاق البحث" onclick="closeSearch()">×</button>
+<div class="sres" id="mq-sres"></div>
+</div></div></div>
+<div class="backdrop" onclick="toggleMenu(false)"></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الموقع">
+<div class="dhead"><span class="dbrand"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6B3A"/><path d="M17 33.5l9.5 9.5L47 21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 51h30" stroke="#D9A62E" stroke-width="4" stroke-linecap="round"/></svg>مستحقاتي</span><button class="close" type="button" aria-label="إغلاق" onclick="toggleMenu(false)">×</button></div>
+<a href="/">الرئيسية</a>
+<p class="dsec">الحاسبات</p>
+<a class="sub" href="/calculators/end-of-service/">حاسبة نهاية الخدمة</a>
+<a class="sub" href="/calculators/net-salary/">حاسبة صافي الراتب</a>
+<a class="sub" href="/calculators/iqama/">حاسبة رسوم الإقامة والمرافقين</a>
+<a class="sub" href="/calculators/retirement/">حاسبة معاش التقاعد</a>
+<a class="sub" href="/calculators/settlement-review/">راجع تسويتك</a>
+<a class="sub" href="/calculators/overtime/">حاسبة أجر العمل الإضافي</a>
+<a class="sub" href="/calculators/date-converter/">محول التاريخ الهجري والميلادي</a>
+<a class="sub" href="/calculators/offer-compare/">مقارنة عرضَي عمل</a>
+<a class="sub" href="/calculators/family-plan/">مخطط تكلفة الأسرة لسنوات</a>
+<a class="sub" href="/calculators/wage-check/">فاحص الأجر المسجل في التأمينات</a>
+<a class="sub" href="/calculators/final-settlement/">المخالصة النهائية الشاملة</a>
+<a class="sub" href="/calculators/leave-balance/">حاسبة رصيد الإجازات</a>
+<a class="sub" href="/calculators/notice-period/">حاسبة فترة الإشعار وآخر يوم عمل</a>
+<a class="sub" href="/calculators/daily-wage/">حاسبة أجر اليوم وخصم الغياب</a>
+<a class="sub" href="/calculators/service-length/">حاسبة مدة الخدمة</a>
+<a class="sub" href="/calculators/">كل الحاسبات</a>
+<p class="dsec">خدمات الموقع</p>
+<a href="/guides/">شروحات الخدمات</a>
+<a href="/salaries/">رواتب المهن</a>
+<a href="/updates/">تحديثات النظام</a>
+<a href="/questions/">أسئلة وأجوبة</a>
+<a href="/suggest/">تواصل معنا</a>
+<a href="/conformance/">اختبار المطابقة</a>
+<a href="/about/">من نحن</a>
+<div class="dctrl">
+<a href="/calculators/retirement/">العربية</a><a href="/en/calculators/retirement/">English</a><a href="/ur/calculators/retirement/">اردو</a>
+<button type="button" onclick="toggleTheme()">الوضع الليلي</button>
+<a href="/suggest/">تواصل معنا</a>
+</div>
+</aside>
+<script>
+function toggleMenu(open){document.body.classList.toggle('menu-open',open);}
+function toggleLang(e){e.stopPropagation();var w=e.currentTarget.parentElement;var open=w.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('click',function(){var w=document.querySelector('.langwrap.open');if(w){w.classList.remove('open');var b=w.querySelector('.lang');if(b)b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var w=document.querySelector('.langwrap.open');if(w){w.classList.remove('open');var b=w.querySelector('.lang');if(b)b.setAttribute('aria-expanded','false');}}});
+function toggleTheme(){var h=document.documentElement;var d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'':'dark');try{localStorage.setItem('mq-theme',d?'':'dark');}catch(e){}}
+var MQ_INDEX=[
+{t:'حاسبة نهاية الخدمة',u:'/calculators/end-of-service/',tag:'حاسبة',k:'مكافأة نهاية الخدمة مستحقات ترك العمل استقالة فصل تعويض رصيد إجازات مهلة إشعار'},
+{t:'حاسبة صافي الراتب',u:'/calculators/net-salary/',tag:'حاسبة',k:'راتب راتبي رواتب صافي إجمالي تأمينات خصم استقطاع أجر'},
+{t:'حاسبة رسوم الإقامة والمرافقين',u:'/calculators/iqama/',tag:'حاسبة',k:'إقامة تجديد مرافقين تابعين مقابل مالي رسوم غرامة تأشيرة خروج وعودة منبه انتهاء صلاحية'},
+{t:'حاسبة معاش التقاعد',u:'/calculators/retirement/',tag:'حاسبة',k:'تقاعد معاش تأمينات تقاعد مبكر شيخوخة'},
+{t:'راجع تسويتك',u:'/calculators/settlement-review/',tag:'أداة',k:'تسوية تسويتي تسويه مراجعة فرق صاحب عمل حقوق مقارنة نهاية خدمة'},
+{t:'حاسبة أجر العمل الإضافي',u:'/calculators/overtime/',tag:'حاسبة',k:'إضافي أوفرتايم ساعات زيادة أجر عمل'},
+{t:'محول التاريخ الهجري والميلادي',u:'/calculators/date-converter/',tag:'أداة',k:'تاريخ هجري ميلادي تحويل أم القرى تقويم'},
+{t:'مقارنة عرضَي عمل',u:'/calculators/offer-compare/',tag:'حاسبة',k:'مقارنة عرض عروض عمل وظيفة عرضين أفضل راتب انتقال قبول'},
+{t:'مخطط تكلفة الأسرة لسنوات',u:'/calculators/family-plan/',tag:'حاسبة',k:'أسرة عائلة مرافقون تابعون تخطيط سنوات تكلفة إقامة مستقبل ميزانية'},
+{t:'فاحص الأجر المسجل في التأمينات',u:'/calculators/wage-check/',tag:'أداة',k:'أجر مسجل تأمينات فحص فرق اشتراك معاش تسجيل أقل فعلي'},
+{t:'المخالصة النهائية الشاملة',u:'/calculators/final-settlement/',tag:'حاسبة',k:'مخالصة نهائية شاملة تصفية مستحقات كاملة إجازات إشعار متأخرات رواتب'},
+{t:'حاسبة رصيد الإجازات',u:'/calculators/leave-balance/',tag:'حاسبة',k:'إجازة إجازات رصيد سنوية مستحقة قيمة أيام أجرة'},
+{t:'حاسبة فترة الإشعار وآخر يوم عمل',u:'/calculators/notice-period/',tag:'حاسبة',k:'إشعار مهلة آخر يوم عمل استقالة إنهاء تعويض إشعار'},
+{t:'حاسبة أجر اليوم وخصم الغياب',u:'/calculators/daily-wage/',tag:'حاسبة',k:'أجر يوم ساعة غياب خصم تأخير يومية'},
+{t:'حاسبة مدة الخدمة',u:'/calculators/service-length/',tag:'حاسبة',k:'مدة خدمة سنوات شهور هجري ميلادي فترة عمل'},
+{t:'حاسبة معاش التقاعد — عدّاد الشهور المتبقية',u:'/calculators/retirement/',tag:'حاسبة',k:'متبقي شهور استحقاق عدّاد متى أتقاعد'},
+{t:'أسئلة وأجوبة — اسأل مستحقاتي',u:'/questions/',tag:'صفحة',k:'أسئلة أجوبة اسأل سؤال شائعة استفسار'},
+{t:'كل الحاسبات',u:'/calculators/',tag:'صفحة',k:'حاسبات أدوات خدمات'},
+{t:'شروحات الخدمات',u:'/guides/',tag:'صفحة',k:'شرح كيف تحسب أدلة خدمات'},
+{t:'شرح حساب مكافأة نهاية الخدمة',u:'/guides/end-of-service-calculation/',tag:'شرح',k:'شرح نهاية الخدمة مكافأة مواد نظام العمل'},
+{t:'شرح رسوم الإقامة والمقابل المالي',u:'/guides/iqama-fees/',tag:'شرح',k:'شرح إقامة رسوم مقابل مالي مرافقين'},
+{t:'شرح نظامي التأمينات القديم والجديد',u:'/guides/gosi-two-systems/',tag:'شرح',k:'تأمينات اجتماعية نظامين قديم جديد فئة انتقالية'},
+{t:'رواتب المهن في السعودية',u:'/salaries/',tag:'صفحة',k:'رواتب راتب مهن وظائف متوسط أجور سوق عمل'},
+{t:'تحديثات النظام وسجل التغييرات',u:'/updates/',tag:'صفحة',k:'تحديثات تغييرات نظام جديد'},
+{t:'تواصل معنا واقترح تطويراً',u:'/suggest/',tag:'صفحة',k:'تواصل اقتراح ملاحظة بريد'},
+{t:'اختبار المطابقة',u:'/conformance/',tag:'صفحة',k:'مطابقة اختبار تحقق حسابات'},
+{t:'من نحن',u:'/about/',tag:'صفحة',k:'عن الموقع مستحقاتي'},
+{t:'الصفحة الرئيسية',u:'/',tag:'صفحة',k:'رئيسية بداية'}
+];
+function mqNorm(s){return (s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();}
+function mqSearch(){
+  var inp=document.getElementById('mq-search'),box=document.getElementById('mq-sres');
+  if(!inp||!box){return;}
+  var q=mqNorm(inp.value);
+  if(!q){box.className='sres';box.innerHTML='';return;}
+  var words=q.split(' '),hits=[];
+  for(var i=0;i<MQ_INDEX.length;i++){var it=MQ_INDEX[i],hay=mqNorm(it.t+' '+it.k),ok=true;
+    for(var w=0;w<words.length;w++){if(hay.indexOf(words[w])===-1){ok=false;break;}}
+    if(ok){hits.push(it);}}
+  hits=hits.slice(0,8);
+  if(!hits.length){box.innerHTML='<div class="none">لا توجد خدمة مطابقة — جرّب كلمة أخرى مثل: إقامة، راتب، تقاعد</div>';box.className='sres show';return;}
+  var h='';
+  for(var j=0;j<hits.length;j++){h+='<a href="'+hits[j].u+'"'+(j===0?' class="act"':'')+'><span>'+hits[j].t+'</span><span class="tag">'+hits[j].tag+'</span></a>';}
+  box.innerHTML=h;box.className='sres show';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=document.getElementById('mq-search'),box=document.getElementById('mq-sres');
+  if(!inp||!box){return;}
+  inp.addEventListener('input',mqSearch);
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var f=box.querySelector('a');if(f){location.href=f.getAttribute('href');}}
+    if(e.key==='Escape'){box.className='sres';}
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.sbox')){box.className='sres';}});
+});
+function toggleSearch(){var b=document.body;var open=b.classList.toggle('search-open');if(open){setTimeout(function(){var i=document.getElementById('mq-search');if(i){i.focus();}} ,90);}else{var r=document.getElementById('mq-sres');if(r){r.className='sres';}}}
+function closeSearch(){document.body.classList.remove('search-open');var r=document.getElementById('mq-sres');if(r){r.className='sres';}}
+function printResult(){window.print();}
+function shareWA(){var t=window._shareText||('حسبت نتيجتي في موقع مستحقاتي: '+location.href);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+function resultActs(){return '<div class="racts"><button type="button" onclick="printResult()">طباعة النتيجة أو حفظها</button><button type="button" onclick="shareWA()">مشاركة عبر واتساب</button></div>';}
+// ==== MQDATES START ====
+// Service duration: by dates or by duration (years/months/days). In duration
+// mode equivalent dates are built from a fixed base (2000-01-01) so the
+// engines' date-based calculation stays the single source of truth, and the
+// duration is displayed as entered.
+function mqModeToggle(p) {
+  var m = document.getElementById(p + 'mode');
+  var dur = m && m.value === 'duration';
+  var sc = document.getElementById(p + 'start-cell'), ec = document.getElementById(p + 'end-cell');
+  if (sc) sc.style.display = dur ? 'none' : '';
+  if (ec) ec.style.display = dur ? 'none' : '';
+  var s = document.getElementById(p + 'start'), e = document.getElementById(p + 'end');
+  if (s) s.required = !dur;
+  if (e) e.required = !dur;
+  var cells = document.querySelectorAll('.durcell[data-p="' + p + '"]');
+  for (var i = 0; i < cells.length; i++) cells[i].style.display = dur ? '' : 'none';
+}
+function mqGetDates(p) {
+  var m = document.getElementById(p + 'mode');
+  if (m && m.value === 'duration') {
+    var y = +document.getElementById(p + 'dur-y').value || 0;
+    var mo = +document.getElementById(p + 'dur-m').value || 0;
+    var d = +document.getElementById(p + 'dur-d').value || 0;
+    if (y + mo + d <= 0) throw new Error('duration required');
+    var e2 = new Date(Date.UTC(2000 + y, mo, 1));
+    e2.setUTCDate(e2.getUTCDate() + d);
+    return { startDate: '2000-01-01', endDate: e2.toISOString().slice(0, 10),
+             entered: { years: y, months: mo, days: d } };
+  }
+  return { startDate: document.getElementById(p + 'start').value,
+           endDate: document.getElementById(p + 'end').value, entered: null };
+}
+// ==== MQDATES END ====
+function downloadReminder() {
+  var v = document.getElementById('r-expiry').value;
+  if (!v) { alert('أدخل تاريخ انتهاء الإقامة أولاً.'); return; }
+  var dt = v.replace(/-/g, '');
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mustahaqaty//Iqama Reminder//AR',
+    'BEGIN:VEVENT', 'UID:iqama-' + dt + '@mustahqaty.com', 'DTSTAMP:' + dt + 'T090000',
+    'DTSTART;VALUE=DATE:' + dt, 'DTEND;VALUE=DATE:' + dt,
+    'SUMMARY:انتهاء الإقامة اليوم — جدّد فوراً إن لم تكن جددت',
+    'DESCRIPTION:تذكير من موقع مستحقاتي بانتهاء إقامتك. تأخير التجديد غرامته 500 ر.س أول مرة و1,000 ثاني مرة والإبعاد في الثالثة.',
+    'BEGIN:VALARM', 'TRIGGER:-P30D', 'ACTION:DISPLAY', 'DESCRIPTION:بقي 30 يوماً على انتهاء إقامتك — ابدأ التجديد', 'END:VALARM',
+    'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:بقي 7 أيام على انتهاء إقامتك', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'iqama-expiry-reminder.ics';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+</script>
+<div class="wrap"><section class="block">
+<h1>حاسبة معاش التقاعد</h1>
+<div class="calc-card" style="margin-top:0"><form onsubmit="return runPension(event)">
+<div class="grid">
+<div><label>فئة المشترك</label><select id="p-branch">
+<option value="old">مشترك قبل 3 يوليو 2024 (النظام السابق)</option>
+<option value="old_modified">مشترك قديم ضمن الفئة الانتقالية المعدَّلة</option>
+<option value="new">النظام الجديد (م/273)</option></select></div>
+<div><label>متوسط الأجر (ر.س)</label><input type="number" id="p-avg" min="0" step="any" required></div>
+<div><label>العمر الحالي</label><input type="number" id="p-age" min="18" max="80" value="60"></div>
+</div>
+<h3>بيانات النظام القديم</h3>
+<div class="grid">
+<div><label>أشهر الاشتراك قبل 1/1/1422هـ</label><input type="number" id="p-pre" min="0" step="1" value="0"></div>
+<div><label>أشهر الاشتراك بعد 1/1/1422هـ</label><input type="number" id="p-post" min="0" step="1" value="240"></div>
+<div><label>عدد المعالين</label><input type="number" id="p-deps" min="0" step="1" value="0"></div>
+</div>
+<h3>بيانات الفئة الانتقالية المعدَّلة (من جدولي التدرج في النظام)</h3>
+<div class="grid">
+<div><label>السن النظامية المتدرجة</label><input type="number" id="p-statutory" min="58" max="65" placeholder="اختياري"></div>
+<div><label>أشهر التقاعد المبكر المتدرجة</label><input type="number" id="p-early" min="300" max="360" placeholder="اختياري"></div>
+</div>
+<h3>بيانات النظام الجديد</h3>
+<div class="grid">
+<div><label>إجمالي أشهر الاشتراك</label><input type="number" id="p-months" min="0" step="1" value="0"></div>
+</div>
+<p class="small">متوسط الأجر: للقديم متوسط آخر سنتين؛ وللجديد متوسط أعلى 180 شهراً.</p>
+<button class="calc" type="submit">احسب المعاش التقديري</button>
+<div class="result" id="p-result"></div>
+</form><p class="small" style="margin-top:8px">آخر مراجعة نظامية: ديسمبر 2026 — تُراجع الأرقام مع كل تعديل نظامي وتُسجَّل في <a href="/updates/">سجل التغييرات</a>.</p></div>
+<div class="calc-card" style="margin-top:22px"><h2>عدّاد الشهور المتبقية للاستحقاق</h2>
+<p class="small">كم بقي لك على استحقاق المعاش؟ أدخل عمرك ومدة اشتراكك الحالية وسترى أقرب طريق للاستحقاق وتقدمك نحوه.</p>
+<form onsubmit="return runCountdown(event)">
+<div class="grid">
+<div><label>فئة المشترك</label><select id="cd-branch">
+<option value="old">مشترك قبل 3 يوليو 2024 (النظام السابق)</option>
+<option value="old_modified">مشترك قديم ضمن الفئة الانتقالية المعدَّلة</option>
+<option value="new">النظام الجديد (م/273)</option></select></div>
+<div><label>تاريخ الميلاد (ميلادي) — أو اتركه وأدخل العمر</label><input type="date" id="cd-birth"></div>
+<div><label>العمر الحالي بالسنوات (إن لم تُدخل تاريخ الميلاد)</label><input type="number" id="cd-age" min="15" max="80" placeholder="مثال: 45"></div>
+<div><label>أشهر الاشتراك المنجزة حتى اليوم</label><input type="number" id="cd-months" min="0" step="1" value="120"></div>
+</div>
+<h3>للفئة الانتقالية المعدَّلة فقط (من جدولي التدرج في النظام)</h3>
+<div class="grid">
+<div><label>السن النظامية المتدرجة (58–65)</label><input type="number" id="cd-statutory" min="58" max="65" placeholder="اختياري"></div>
+<div><label>أشهر التقاعد المبكر المتدرجة (300–360)</label><input type="number" id="cd-early" min="300" max="360" placeholder="اختياري"></div>
+</div>
+<button class="calc" type="submit">احسب المتبقي</button>
+<div class="result" id="cd-result"></div>
+</form><p class="small" style="margin-top:8px">آخر مراجعة نظامية: ديسمبر 2026 — تُراجع الأرقام مع كل تعديل نظامي وتُسجَّل في <a href="/updates/">سجل التغييرات</a>.</p></div>
+<h2>كيف حُسبت؟</h2>
+<p>النظام السابق: المعاش من متوسط أجر آخر سنتين، وتنشطر المدة عند 1/1/1422هـ — ما قبلها بنسبة 2% سنوياً مع نسب إعالة (10% و15% و20%)، وما بعدها بنسبة 2.5% سنوياً — وبحد أدنى 1,983.75 ر.س. الفئة الانتقالية المعدَّلة من المشتركين القدامى تخضع لجدولي تدرج في السن النظامية (58–65) ومدة المبكر (300–360 شهراً) بحسب السن والمدة عند سريان النظام الجديد. النظام الجديد (م/273): المعاش 2.25% × متوسط أعلى 180 شهراً × سنوات الاشتراك، بحد أدنى متدرج من 2,000 ر.س (عند 180 شهراً) إلى 4,000 ر.س (عند 480 شهراً)، وسن نظامية 65، وتقاعد مبكر من 360 شهراً وبما لا يزيد عن 10 سنوات قبل السن النظامية مع خصم 3% عن كل سنة على الأقل من نقصَي السن والمدة.</p>
+<h2>تنبيه صادق</h2>
+<p>هذه حاسبة تقديرية لبناء صورة أولية، لا وعداً بمبلغ المعاش النهائي — حساب المؤسسة العامة للتأمينات الاجتماعية هو الملزم، وبعض أرقام النظام الجديد ما زالت قيد التثبيت النهائي من نصوص النظام كما هو موسوم في النتائج.</p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026 · إصدار الخوارزمية: 0.1.0 · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات</a></p>
+</section></div>
+<script>
+/*
+ * محرك معاش التقاعد — Mustahaqaty GOSI pension engine
+ * Version: 0.1.0 (2026-12-02) — internal draft, THREE branches.
+ *
+ * Sources: verification-pass-2 (official GOSI pages + Royal Decree M/273).
+ *
+ * OLD branch (subscribers before 3 Jul 2024, non-transitional):
+ * - Pension = average wage of the LAST TWO YEARS, split at 1/1/1422H:
+ *   pre-1422 months:  avg x months / 600  (2%/year), PLUS a dependents
+ *                     uplift on that part: 10% (1 dependent), 15% (2),
+ *                     20% (3+).
+ *   post-1422 months: avg x months / 480  (2.5%/year).
+ * - Minimum pension 1,983.75 SAR; cap = 100% of the average wage.
+ * - Normal: age 60 + at least 120 months. Early: 300 months of contributions.
+ *
+ * OLD-MODIFIED branch (transitional cohort of M/273: had pre-2024 periods
+ * but at enforcement were under 50 Hijri years AND under 240 months):
+ * - Same amount formula as OLD; the statutory age (graduated 58-65) and the
+ *   early-retirement months (graduated 300-360) come from the M/273 tables —
+ *   passed in as inputs until the tables are embedded (flagged in output).
+ *
+ * NEW branch (M/273 entrants):
+ * - Pension = average of the HIGHEST 180 months x 2.25% x years contributed.
+ * - Minimum graduated: 4,000 SAR at 480 months, decreasing per month down
+ *   to 2,000 SAR at 180 months. Cap = 100% of the average wage.
+ * - Normal: age 65 + at least 180 months.
+ * - Early: at least 360 months AND within 10 years of the statutory age
+ *   (age 55+); reduction 3% per year on the LESSER of (years short of the
+ *   statutory age) and (years short of 480 months).
+ * PARTIALLY VERIFIED (pass 2): the new-branch minimum and the early
+ * reduction were confirmed from matching secondary renderings of M/273, not
+ * yet from the article text itself — outputs carry partialVerification:true
+ * and must not be published as final until the articles are extracted.
+ * Lump-sum compensation (التعويض المقطوع) is out of scope for v0.1.
+ */
+
+'use strict';
+
+var PENSION_ENGINE_VERSION = '0.1.0';
+var OLD_MINIMUM = 1983.75;
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function dependentsRate(count) {
+  if (!count || count <= 0) return 0;
+  if (count === 1) return 0.10;
+  if (count === 2) return 0.15;
+  return 0.20;
+}
+
+function oldFormula(avg, monthsPre1422, monthsPost1422, dependents) {
+  var pre = avg * (monthsPre1422 || 0) / 600 * (1 + dependentsRate(dependents));
+  var post = avg * (monthsPost1422 || 0) / 480;
+  return pre + post;
+}
+
+function newMinimum(months) {
+  if (months >= 480) return 4000;
+  if (months < 180) return 0; // below eligibility; no floor applies
+  return 2000 + (months - 180) * (2000 / 300);
+}
+
+/*
+ * input = {
+ *   branch: 'old' | 'old_modified' | 'new',
+ *   averageWage,                 // old: last-2-years avg; new: highest-180-months avg
+ *   monthsPre1422, monthsPost1422, dependents,   // old branches
+ *   months, age,                 // new branch (and eligibility for all)
+ *   statutoryAge, earlyMonths    // old_modified: from the M/273 tables
+ * }
+ */
+function calculatePension(input) {
+  var avg = input.averageWage;
+  if (!avg || avg <= 0) throw new Error('averageWage must be positive');
+  var notes = [];
+  var raw, floor, pension, eligible = null, eligibilityKind = null;
+
+  if (input.branch === 'old' || input.branch === 'old_modified') {
+    var totalMonths = (input.monthsPre1422 || 0) + (input.monthsPost1422 || 0);
+    raw = oldFormula(avg, input.monthsPre1422, input.monthsPost1422, input.dependents);
+    floor = OLD_MINIMUM;
+    pension = Math.min(Math.max(raw, totalMonths > 0 ? floor : 0), avg);
+    var statutoryAge = input.branch === 'old' ? 60 : input.statutoryAge;
+    var earlyMonths = input.branch === 'old' ? 300 : input.earlyMonths;
+    if (input.branch === 'old_modified' && (statutoryAge == null || earlyMonths == null)) {
+      notes.push('transitional_tables_pending');
+    }
+    if (input.age != null && statutoryAge != null) {
+      if (input.age >= statutoryAge && totalMonths >= 120) { eligible = true; eligibilityKind = 'normal'; }
+      else if (earlyMonths != null && totalMonths >= earlyMonths) { eligible = true; eligibilityKind = 'early'; }
+      else { eligible = false; }
+    }
+    return finish(input.branch, raw, floor, pension, eligible, eligibilityKind, notes, false);
+  }
+
+  if (input.branch === 'new') {
+    var months = input.months || 0;
+    raw = avg * 0.0225 * (months / 12);
+    var reductionRate = 0;
+    if (input.age != null) {
+      if (input.age >= 65 && months >= 180) { eligible = true; eligibilityKind = 'normal'; }
+      else if (months >= 360 && input.age >= 55) {
+        eligible = true; eligibilityKind = 'early';
+        var shortAge = 65 - input.age;
+        var shortMonths = Math.max(0, (480 - months) / 12);
+        reductionRate = 0.03 * Math.min(shortAge, shortMonths);
+      } else { eligible = false; }
+    }
+    var reduced = raw * (1 - reductionRate);
+    floor = newMinimum(months);
+    pension = Math.min(Math.max(reduced, floor), avg);
+    if (eligibilityKind === 'early') notes.push('reduction_floor_ordering_pending');
+    return finish(input.branch, raw, floor, pension, eligible, eligibilityKind, notes, true, reductionRate);
+  }
+
+  throw new Error('unknown branch: ' + input.branch);
+}
+
+function finish(branch, raw, floor, pension, eligible, kind, notes, partial, reductionRate) {
+  return {
+    engineVersion: PENSION_ENGINE_VERSION,
+    branch: branch,
+    rawPension: round2(raw),
+    minimumApplied: round2(floor),
+    reductionRate: reductionRate ? round2(reductionRate * 100) / 100 : 0,
+    pension: round2(pension),
+    eligible: eligible,
+    eligibilityKind: kind,
+    partialVerification: !!partial,
+    notes: notes
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    calculatePension: calculatePension,
+    newMinimum: newMinimum,
+    PENSION_ENGINE_VERSION: PENSION_ENGINE_VERSION
+  };
+}
+
+function runPension(ev) {
+  ev.preventDefault();
+  function v(id) { return document.getElementById(id); }
+  function num(id) { var x = v(id).value; return x === '' ? null : +x; }
+  try {
+    var r = calculatePension({
+      branch: v('p-branch').value,
+      averageWage: +v('p-avg').value || 0,
+      age: num('p-age'),
+      monthsPre1422: +v('p-pre').value || 0,
+      monthsPost1422: +v('p-post').value || 0,
+      dependents: +v('p-deps').value || 0,
+      months: +v('p-months').value || 0,
+      statutoryAge: num('p-statutory'),
+      earlyMonths: num('p-early')
+    });
+    var elig = r.eligible == null ? '' : (r.eligible
+      ? '<p class="ok">مستوفٍ لشرط الاستحقاق (' + (r.eligibilityKind === 'normal' ? 'تقاعد نظامي' : 'تقاعد مبكر') + ')</p>'
+      : '<p class="bad">غير مستوفٍ بعد لشروط الاستحقاق بهذه المدخلات</p>');
+    var extra = '';
+    if (r.reductionRate) extra += '<p>نسبة خصم التقاعد المبكر: ' + (r.reductionRate * 100) + '%</p>';
+    if (r.partialVerification) extra += '<p><span class="flag">أرقام هذا الفرع قيد التثبيت النهائي من نصوص النظام</span></p>';
+    if (r.notes.indexOf('transitional_tables_pending') >= 0) extra += '<p><span class="flag">أدخل السن النظامية وأشهر المبكر من جدول التدرج الانتقالي لحسم الاستحقاق</span></p>';
+    var box = v('p-result');
+    box.style.display = 'block';
+    box.classList.add('show');
+    window._shareText = 'حسبت معاشي التقاعدي التقديري في موقع مستحقاتي: ' + r.pension.toLocaleString('en-US') + ' ر.س شهرياً — ' + location.href;
+    box.innerHTML = elig + extra + '<p class="total">المعاش التقديري: ' + r.pension.toLocaleString('en-US') +
+      ' ر.س شهرياً</p><p class="small">قبل تطبيق الحد الأدنى كان: ' + r.rawPension.toLocaleString('en-US') +
+      ' ر.س · الحد الأدنى المطبق: ' + r.minimumApplied.toLocaleString('en-US') + ' ر.س · إصدار الخوارزمية ' + r.engineVersion + '</p>' + resultActs();
+  } catch (e) { alert('تحقق من المدخلات.'); }
+  return false;
+}
+</script>
+<script>
+// ==== CORE START ====
+// Mirrors the eligibility rules in pension.js (engine 0.1.0):
+// old: normal = age 60 + 120 months; early = 300 months.
+// old_modified: same amounts; statutory age (58-65) and early months (300-360)
+//   come from the M/273 graduation tables — passed in, never invented here.
+// new: normal = age 65 + 180 months; early = 360 months and age 55+.
+function retirementCountdown(branch, ageMonthsTotal, haveMonths, statutoryAge, earlyMonths) {
+  function path(kind, label, needMonths, needAgeMonths, pending) {
+    if (pending) return { kind: kind, label: label, pending: true, remaining: null, pct: 0 };
+    var rem = Math.max(needMonths - haveMonths, needAgeMonths - ageMonthsTotal, 0);
+    return { kind: kind, label: label, pending: false, remaining: rem,
+             pct: needMonths > 0 ? Math.min(100, Math.round(haveMonths / needMonths * 1000) / 10) : 100 };
+  }
+  var paths = [], partial = false, pending = false;
+  if (branch === 'old') {
+    paths.push(path('normal', 'التقاعد النظامي: سن 60 واشتراك 120 شهراً', 120, 60 * 12, false));
+    paths.push(path('early', 'التقاعد المبكر: اشتراك 300 شهر', 300, 0, false));
+  } else if (branch === 'old_modified') {
+    var pN = statutoryAge == null, pE = earlyMonths == null;
+    pending = pN || pE;
+    paths.push(path('normal', 'التقاعد النظامي: السن المتدرجة واشتراك 120 شهراً', 120, (statutoryAge || 0) * 12, pN));
+    paths.push(path('early', 'التقاعد المبكر: أشهر التدرج الانتقالية', earlyMonths || 0, 0, pE));
+  } else if (branch === 'new') {
+    partial = true;
+    paths.push(path('normal', 'التقاعد النظامي: سن 65 واشتراك 180 شهراً', 180, 65 * 12, false));
+    paths.push(path('early', 'التقاعد المبكر: اشتراك 360 شهراً وسن 55 فأكثر (مع خصم)', 360, 55 * 12, false));
+  } else { throw new Error('unknown branch'); }
+  var best = null;
+  paths.forEach(function (p) { if (!p.pending && (best === null || p.remaining < best.remaining)) best = p; });
+  return { paths: paths, best: best, partial: partial, pending: pending };
+}
+// ==== CORE END ====
+function runCountdown(ev) {
+  ev.preventDefault();
+  function v(id) { return document.getElementById(id); }
+  function num(id) { var x = v(id).value; return x === '' ? null : +x; }
+  try {
+    var ageMonths = null;
+    if (v('cd-birth').value) {
+      var b = new Date(v('cd-birth').value + 'T00:00:00'), now = new Date();
+      ageMonths = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth());
+      if (now.getDate() < b.getDate()) ageMonths -= 1;
+    } else if (num('cd-age') != null) {
+      ageMonths = num('cd-age') * 12;
+    }
+    if (ageMonths == null || ageMonths < 0) { alert('أدخل تاريخ الميلاد أو العمر الحالي.'); return false; }
+    var r = retirementCountdown(v('cd-branch').value, ageMonths, +v('cd-months').value || 0,
+      num('cd-statutory'), num('cd-early'));
+    var h = '';
+    r.paths.forEach(function (p) {
+      if (p.pending) {
+        h += '<p>' + p.label + ': <span class="flag">يلزم إدخال قيمة جدول التدرج الانتقالي لحساب هذا الطريق</span></p>';
+        return;
+      }
+      h += '<p><strong>' + p.label + '</strong></p>' +
+        '<div class="progress"><div style="width:' + p.pct + '%"></div></div>' +
+        (p.remaining === 0
+          ? '<p class="ok">مستوفٍ لشروط هذا الطريق الآن بهذه المدخلات</p>'
+          : '<p>بقي <strong>' + p.remaining + ' شهراً</strong> على استيفاء هذا الطريق (تقدم الاشتراك: ' + p.pct + '%)</p>');
+    });
+    if (r.best && r.paths.length > 1) {
+      h += '<p class="verdict">أقرب طريق لاستحقاقك: ' + (r.best.remaining === 0 ? 'متاح الآن' :
+        'بعد ' + r.best.remaining + ' شهراً') + ' — ' + r.best.label + '</p>';
+    }
+    if (r.partial) h += '<p><span class="flag">شروط فرع النظام الجديد قيد التثبيت النهائي من نصوص النظام — العدّاد للاسترشاد</span></p>';
+    if (r.pending) h += '<p><span class="flag">جدولا التدرج الانتقالي لم يُدخلا — أدخلهما من بيانات نظام م/273 لحسم الطريق الناقص</span></p>';
+    h += '<p class="small">العدّاد يفترض استمرار اشتراكك دون انقطاع من اليوم؛ الانقطاعات تؤخر الاستحقاق. الاستحقاق النهائي تقرره المؤسسة العامة للتأمينات الاجتماعية.</p>';
+    var box = v('cd-result');
+    box.style.display = 'block';
+    box.classList.add('show');
+    window._shareText = 'حسبت الشهور المتبقية لاستحقاق معاشي في موقع مستحقاتي — ' + location.href;
+    box.innerHTML = h + resultActs();
+  } catch (e) { alert('تحقق من المدخلات.'); }
+  return false;
+}
+</script><footer><div class="wrap">
+<p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
+<p class="small">موقع مستقل لا يتبع أي جهة حكومية، والأرقام الملزمة هي الصادرة من الجهات الرسمية.</p>
+<p class="small" style="margin-top:16px">جهات المصادر الرسمية التي تُبنى عليها أرقام الموقع:</p>
+<div class="srcbadges"><span>وزارة الموارد البشرية والتنمية الاجتماعية</span><span>هيئة الخبراء بمجلس الوزراء</span><span>المؤسسة العامة للتأمينات الاجتماعية GOSI</span><span>منصة قوى</span></div>
+<p class="small"><a href="/questions/">أسئلة وأجوبة</a> · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a> · <a href="/privacy/">سياسة الخصوصية</a></p>
+<p class="small">تواصل معنا: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
+<p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
+</div><div class="watermark">مستحقاتي</div></footer></body></html>
