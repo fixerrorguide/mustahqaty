@@ -1,0 +1,49 @@
+name: publish-formfix
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-formfix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unpack package over repository
+        run: |
+          set -eu
+          unzip -l mustahqaty-formfix-upload.zip
+          rm -rf /tmp/pkg
+          mkdir -p /tmp/pkg
+          unzip -q -o mustahqaty-formfix-upload.zip -d /tmp/pkg
+          rm -rf /tmp/pkg/__MACOSX
+          find /tmp/pkg -name .DS_Store -delete
+          SRC=/tmp/pkg
+          count=$(find /tmp/pkg -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find /tmp/pkg -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ]; then
+              case "$(basename "$only")" in
+                about|bn|calculators|conformance|en|guides|privacy|questions|salaries|suggest|updates|ur|.github) ;;
+                *) if [ -f "$only/index.html" ] || [ -d "$only/suggest" ] || [ -d "$only/calculators" ]; then SRC="$only"; fi ;;
+              esac
+            fi
+          fi
+          echo "Package root: $SRC"
+          find "$SRC" -mindepth 1 -maxdepth 2 -print | sort | head -n 300
+          cp -a "$SRC"/. ./
+          rm -f mustahqaty-formfix-upload.zip
+          rm -f .github/workflows/publish-formfix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          unexpected=$(git diff --cached --name-only --diff-filter=D | grep -vx -e mustahqaty-formfix-upload.zip -e .github/workflows/publish-formfix.yml || true)
+          if [ -n "$unexpected" ]; then echo "Unexpected deletions:"; echo "$unexpected"; exit 1; fi
+          if git diff --cached --quiet; then echo "No changes to publish"; exit 0; fi
+          git commit -m "Publish Mustahqaty form and date-field fix"
+          git push origin HEAD:main
