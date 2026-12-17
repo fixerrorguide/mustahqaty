@@ -268,6 +268,20 @@ button.calc:active{transform:translateY(0)}
 .cta{transition:background .15s ease,transform .15s ease}
 .cta:hover{background:var(--green-dark);transform:translateY(-1px)}
 input,select,textarea{min-height:48px;font-size:16px}
+html[dir="rtl"] input[type="date"]{direction:ltr;text-align:right}
+/* Form-field direction (2026-12-18): typed text follows its own script
+   (dir=auto in markup + plaintext bidi), while email/URL/date fields are
+   always LTR so their segments never render reversed on RTL pages. */
+input,textarea{unicode-bidi:plaintext;text-align:start}
+input[type="email"],input[type="url"],input[type="tel"],input[type="number"]{direction:ltr;text-align:start}
+.mq-form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;line-height:1.7}
+.mq-form-status.show{display:block}
+.mq-form-status.ok{background:#e7f4ec;border:1.5px solid var(--green);color:var(--green-dark)}
+.mq-form-status.err{background:#fdecec;border:1.5px solid #c0392b;color:#7b1d12}
+.mq-form-status a{color:inherit;text-decoration:underline}
+button.calc[disabled]{opacity:.65;cursor:wait;transform:none}
+html[data-theme="dark"] .mq-form-status.ok{background:#0f2417;color:#8fd79f}
+html[data-theme="dark"] .mq-form-status.err{background:#2a1210;color:#f0a49a}
 details.faq{transition:border-color .18s ease,box-shadow .18s ease}
 details.faq:hover{border-color:#d9c98f;box-shadow:0 8px 22px rgba(8,40,22,.08)}
 html[data-theme="dark"] details.faq:hover{border-color:#6b5a1e}
@@ -451,16 +465,21 @@ function downloadReminder() {
 <details class="faq"><summary>سعودی عرب میں اینڈ آف سروس بینیفٹس کیسے حساب کروں؟</summary><p>آپ کی آخری اصل اجرت کی بنیاد پر آرٹیکل 84 کے مطابق حساب ہوتی ہے: پہلے پانچ سالوں کے ہر سال کے لیے آدھے مہینے کی اجرت، اور اس سے زیادہ ہر سال کے لیے پورے مہینے کی اجرت، اور سال کے حصوں کے لیے ان کی نسبت سے استحقاق ہوتا ہے۔ اپنی تنخواہ اور ملازمت کی مدت درج کریں اور آپ کو شق بہ شق عدد ملے گا۔ <a href="/ur/calculators/end-of-service/">اپنے بینیفٹس ابھی حساب کریں</a></p></details><details class="faq"><summary>استعفیٰ پر اینڈ آف سروس بینیفٹس کتنے ہیں؟</summary><p>استعفیٰ پر آرٹیکل 85 کی شرحیں لاگو ہوتی ہیں چاہے معاہدہ کسی بھی قسم کا ہو — معینہ مدت یا غیر معینہ مدت — اور یہی وہ معیار ہے جس پر وزارت افرادی قوت کا کیلکولیٹر چلتا ہے: دو سال مکمل ہونے سے پہلے کوئی بینیفٹس نہیں، پھر دو سے پانچ سال تک ایک تہائی، پانچ سے دس سال تک دو تہائی، اور دس سال یا زیادہ پر مکمل بینیفٹس۔ اور ایسی حالتیں ہیں جن میں استعفیٰ کے باوجود آرٹیکل 87 کے نص کے مطابق مکمل ادائیگی ہوتی ہے۔ <a href="/ur/calculators/end-of-service/">کیلکولیٹر کو استعفیٰ کی شرحوں کے ساتھ آزمائیں</a></p></details><details class="faq"><summary>سوشل انشورنس کی کٹوتی کے بعد اپنی خالص تنخواہ کیسے حساب کروں؟</summary><p>سعودی ملازم سے 9.75% کاٹا جاتا ہے (پنشن 9% اور ساند 0.75%)، اور نئے نظام میں پنشن کی شرح بتدریج بڑھ کر جولائی 2028 تک 11% ہو جاتی ہے، جبکہ غیر سعودی سے کوئی کٹوتی نہیں ہوتی۔ خالص کل میں سے کٹوتی اور کوئی بھی دیگر کٹوتیاں نکالنے کے بعد ہوتا ہے۔ <a href="/ur/calculators/net-salary/">اپنی خالص تنخواہ حساب کریں</a></p></details><details class="faq"><summary>اقامہ اور زیر کفالت افراد کی تجدید کی فیس کتنی ہے؟</summary><p>زیر کفالت افراد اور ڈیپینڈنٹس پر مالی معاوضہ ہر زیر کفالت فرد کے لیے 400 ر.س ماہانہ ہے، پوری اقامہ مدت کے لیے پیشگی وصول کیا جاتا ہے، اور اس میں اقامہ فیس اور ملازم پر مالی معاوضہ شامل کیا جاتا ہے، ادارے میں سعودیوں کی شرح کے مطابق۔ مکمل بل اپنی شقوں کے ساتھ کیلکولیٹر میں ظاہر ہوتا ہے۔ <a href="/ur/calculators/iqama/">اپنی اقامہ کا بل حساب کریں</a></p></details><details class="faq"><summary>میں ریٹائرمنٹ پنشن کا کب حقدار بنوں گا اور اس کا حساب کیسے ہوتا ہے؟</summary><p>استحقاق اور حساب سوشل انشورنس کے پرانے نظام، نئے نظام اور عبوری زمرے میں مختلف ہوتا ہے: حساب کے ستون ریٹائرمنٹ کی عمر، کنٹریبیوشن کی مدت اور قابل اجرت کی اوسط ہیں، اور پنشن کی کم از کم اور زیادہ سے زیادہ حدود ہیں۔ اپنا نظام، اپنی مدت اور اپنی تنخواہ منتخب کریں اور آپ شرائط کے ساتھ تخمینہ دیکھیں گے۔ <a href="/ur/calculators/retirement/">اپنی پنشن کا تخمینہ لگائیں</a></p></details><details class="faq"><summary>اوور ٹائم کی اجرت کیسے حساب ہوتی ہے؟</summary><p>شاہی فرمان م/44 سے ترمیم شدہ آرٹیکل 107 کے مطابق: اوور ٹائم گھنٹے کی اجرت آپ کی اصل فی گھنٹہ اجرت (آپ کی مکمل اصل اجرت کو 240 پر تقسیم کر کے) کے برابر ہے، اس میں بنیادی اجرت کے فی گھنٹے کا 50% شامل کر کے — اس لیے اگر آپ کے کوئی الاؤنسز نہیں ہیں، تو اوور ٹائم گھنٹے کی اجرت بالکل آپ کی فی گھنٹہ اجرت کا ڈیڑھ گنا ہوگی۔ <a href="/ur/calculators/overtime/">اپنے اوور ٹائم کی اجرت حساب کریں</a></p></details><details class="faq"><summary>میں کیسے یقینی بناؤں کہ آجر کی طرف سے میری اینڈ آف سروس تصفیہ درست ہے؟</summary><p>تصفیہ کی ہر شق (بینیفٹس، چھٹیوں کا بیلنس، نوٹس کی مدت، کوئی بھی معاوضہ) کا اسی اجرت اور مدت پر قانونی حساب سے موازنہ کریں؛ ہر فرق کا یا تو کوئی موثق قانونی سبب ہوتا ہے یا وہ غلطی ہے جس پر نظر ثانی ہونی چاہیے۔ «اپنا تصفیہ جائزہ لیں» ٹول آپ کے لیے شق بہ شق موازنہ کرتا ہے اور فرق کی تشخیص کرتا ہے۔ <a href="/ur/calculators/settlement-review/">اپنا تصفیہ شق بہ شق جائزہ لیں</a></p></details><details class="faq"><summary>سوشل انشورنس کے پرانے اور نئے نظام میں کیا فرق ہے؟</summary><p>دونوں نظام ریٹائرمنٹ کی عمر، درکار کنٹریبیوشن مدتوں، بتدریج کنٹریبیوشن شرحوں اور پنشن کے حساب کے طریقے میں مختلف ہیں، اور ایک عبوری زمرہ ہے جو شمولیت کی تاریخ اور کنٹریبیوشن مدت کے مطابق دونوں نظاموں کے قواعد جمع کرتا ہے۔ <a href="/ur/guides/gosi-two-systems/">دونوں نظاموں کی وضاحت پڑھیں</a></p></details>
 <h2>مستحقاتی سے پوچھیں</h2>
 <p>اپنا سوال لکھیں اور ہم اس کا سرکاری ذرائع سے جائزہ لیں گے۔ عام سوالات جن سے دوسروں کو فائدہ ہو ان کے جواب یہاں بغیر کسی ذاتی ڈیٹا کے شائع کیے جاتے ہیں؛ ذاتی جواب آپ کے ای میل پر ہوگا اگر آپ نے وہ چھوڑا۔ آپ کے اپنے پیچیدہ کیس کے لیے پابند مرجع سرکاری ادارے اور لیبر عدالت ہیں۔</p>
-<!-- يُفعَّل الإرسال فور إعداد بريد الدومين contact@mustahqaty.com -->
-<form method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<form class="mq-form" data-kind="question" method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<input type="hidden" name="_subject" value="سؤال جديد — مستحقاتی">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mustahqaty.com/ur/questions/?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="grid">
 <div><label>سوال کا موضوع</label><select name="type">
 <option>ختم ملازمت کے بارے میں سوال</option><option>ریٹائرمنٹ اور سوشل انشورنس کے بارے میں سوال</option><option>اقامہ اور زیر کفالت افراد کے بارے میں سوال</option><option>تنخواہوں اور اجرتوں کے بارے میں سوال</option><option>ایک اور سوال</option></select></div>
-<div><label>متعلقہ صفحہ یا کیلکولیٹر (اگر ہو)</label><input type="text" name="page"></div>
-<div><label>آپ کا ای میل (اختیاری — آپ کو جواب دینے کے لیے)</label><input type="email" name="email"></div>
+<div><label>متعلقہ صفحہ یا کیلکولیٹر (اگر ہو)</label><input type="text" name="page" dir="auto"></div>
+<div><label>آپ کا ای میل (اختیاری — آپ کو جواب دینے کے لیے)</label><input type="email" name="email" dir="ltr" autocomplete="email"></div>
 </div>
-<div><label>آپ کا سوال</label><textarea name="details" rows="6" required></textarea></div>
+<div><label>آپ کا سوال</label><textarea name="details" rows="6" required dir="auto"></textarea></div>
 <button class="calc" type="submit">اپنا سوال بھیجیں</button>
+<p class="mq-form-status" role="status" aria-live="polite"></p>
 </form>
 </section></div><footer><div class="wrap">
 <p><strong>مستحقاتی</strong> — ملازمت کے واجبات اور تنخواہوں کے حساب کا سعودی مرجع</p>
@@ -470,4 +489,58 @@ function downloadReminder() {
 <p class="small"><a href="/ur/questions/">سوالات و جوابات</a> · <a href="/ur/conformance/">مطابقت کی جانچ</a> · <a href="/ur/updates/">تبدیلیوں کا ریکارڈ اور نظام کی اپڈیٹس</a> · <a href="/ur/suggest/">ترقی تجویز کریں یا نامکمل معلومات مکمل کریں</a> · <a href="/ur/privacy/">پرائیویسی پالیسی</a></p>
 <p class="small">ہم سے رابطہ کریں: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
 <p class="small">آخری قانونی جائزہ: دسمبر 2026</p>
-</div><div class="watermark">مستحقاتی</div></footer></body></html>
+</div><div class="watermark">مستحقاتی</div></footer><script>
+(function(){
+var T = {"sending": "بھیجا جا رہا ہے…", "ok_suggest": "آپ کی تجویز ہم تک پہنچ گئی، شکریہ۔ ہم اسے سرکاری مصادر سے جانچیں گے، اور ہر منظور شدہ تجویز پر عمل کر کے اسے عوامی تبدیلیوں کے ریکارڈ میں درج کیا جاتا ہے۔", "ok_question": "آپ کا سوال ہم تک پہنچ گیا، شکریہ۔ ہم اسے سرکاری مصادر سے جانچیں گے، اور ذاتی جواب آپ کے ای میل پر بھیجا جائے گا اگر آپ نے دیا ہو۔", "err": "اس وقت بھیجنا ممکن نہ ہوا۔ دوبارہ کوشش کریں، یا ہمیں براہ راست ای میل کریں:", "mail": "ای میل سے بھیجیں"};
+document.querySelectorAll('form.mq-form').forEach(function(form){
+  var btn = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.mq-form-status');
+  function show(kind, text, mailHref){
+    status.className = 'mq-form-status show ' + kind;
+    status.textContent = text;
+    if (mailHref) {
+      status.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.href = mailHref; a.textContent = T.mail;
+      status.appendChild(a);
+    }
+    status.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    if (data.email) data._replyto = data.email;
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    status.className = 'mq-form-status'; status.textContent = '';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 90000) : null;
+    fetch('https://formsubmit.co/ajax/contact@mustahqaty.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      if (res && (res.success === true || res.success === 'true')) {
+        form.reset();
+        show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+      } else { throw new Error((res && res.message) || 'send failed'); }
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      var body = [data.type || '', data.page || '', data.details || '', data.email || ''].join('\n');
+      show('err', T.err, 'mailto:contact@mustahqaty.com?subject=' +
+        encodeURIComponent(data._subject || 'Mustahaqaty') +
+        '&body=' + encodeURIComponent(body));
+    });
+  });
+});
+})();
+</script></body></html>

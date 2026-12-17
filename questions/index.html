@@ -268,6 +268,20 @@ button.calc:active{transform:translateY(0)}
 .cta{transition:background .15s ease,transform .15s ease}
 .cta:hover{background:var(--green-dark);transform:translateY(-1px)}
 input,select,textarea{min-height:48px;font-size:16px}
+html[dir="rtl"] input[type="date"]{direction:ltr;text-align:right}
+/* Form-field direction (2026-12-18): typed text follows its own script
+   (dir=auto in markup + plaintext bidi), while email/URL/date fields are
+   always LTR so their segments never render reversed on RTL pages. */
+input,textarea{unicode-bidi:plaintext;text-align:start}
+input[type="email"],input[type="url"],input[type="tel"],input[type="number"]{direction:ltr;text-align:start}
+.mq-form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;line-height:1.7}
+.mq-form-status.show{display:block}
+.mq-form-status.ok{background:#e7f4ec;border:1.5px solid var(--green);color:var(--green-dark)}
+.mq-form-status.err{background:#fdecec;border:1.5px solid #c0392b;color:#7b1d12}
+.mq-form-status a{color:inherit;text-decoration:underline}
+button.calc[disabled]{opacity:.65;cursor:wait;transform:none}
+html[data-theme="dark"] .mq-form-status.ok{background:#0f2417;color:#8fd79f}
+html[data-theme="dark"] .mq-form-status.err{background:#2a1210;color:#f0a49a}
 details.faq{transition:border-color .18s ease,box-shadow .18s ease}
 details.faq:hover{border-color:#d9c98f;box-shadow:0 8px 22px rgba(8,40,22,.08)}
 html[data-theme="dark"] details.faq:hover{border-color:#6b5a1e}
@@ -451,16 +465,21 @@ function downloadReminder() {
 <details class="faq"><summary>كيف أحسب مكافأة نهاية الخدمة في السعودية؟</summary><p>تُحسب على أساس أجرك الفعلي الأخير وفق المادة 84: نصف أجر شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر كامل عن كل سنة مما زاد، وتُستحق بنسبة أجزاء السنة. أدخل راتبك ومدة خدمتك وستحصل على الرقم بنداً ببند. <a href="/calculators/end-of-service/">احسب مكافأتك الآن</a></p></details><details class="faq"><summary>كم مكافأة نهاية الخدمة عند الاستقالة؟</summary><p>تُطبق على الاستقالة نسب المادة 85 أيّاً كان نوع العقد — محدد المدة أو غير محدد المدة — وهو المعيار الذي تتبعه حاسبة وزارة الموارد البشرية: لا مكافأة قبل إكمال سنتين، ثم الثلث من سنتين إلى خمس سنوات، والثلثان من خمس إلى عشر سنوات، والمكافأة كاملة عند عشر سنوات فأكثر. وتوجد حالات تُصرف فيها كاملة رغم الاستقالة بنص المادة 87. <a href="/calculators/end-of-service/">جرّب الحاسبة بنسب الاستقالة</a></p></details><details class="faq"><summary>كيف أحسب صافي راتبي بعد خصم التأمينات؟</summary><p>يُستقطع من الموظف السعودي 9.75% (معاشات 9% وساند 0.75%)، وترتفع نسبة المعاشات تدريجياً في النظام الجديد حتى 11% بحلول يوليو 2028، أما غير السعودي فلا استقطاع عليه. الصافي هو الإجمالي بعد خصم الاستقطاع وأي خصومات أخرى. <a href="/calculators/net-salary/">احسب صافي راتبك</a></p></details><details class="faq"><summary>كم رسوم تجديد الإقامة والمرافقين؟</summary><p>المقابل المالي على المرافقين والتابعين 400 ر.س شهرياً عن كل مرافق، يُستحصل مقدماً عن كامل مدة الإقامة، وتُضاف إليه رسوم الإقامة والمقابل المالي على العامل نفسه بحسب نسبة السعوديين في المنشأة. الفاتورة الكاملة ببنودها تظهر في الحاسبة. <a href="/calculators/iqama/">احسب فاتورة إقامتك</a></p></details><details class="faq"><summary>متى أستحق معاش التقاعد وكيف يُحسب؟</summary><p>يختلف الاستحقاق والحساب بين نظام التأمينات القديم والجديد والفئة الانتقالية: أركان الحساب هي سن التقاعد ومدة الاشتراك ومتوسط الأجر الخاضع، وللمعاش حدود دنيا وقصوى. حدّد نظامك ومدتك وراتبك وسترى التقدير بشروطه. <a href="/calculators/retirement/">قدّر معاشك</a></p></details><details class="faq"><summary>كيف يُحسب أجر العمل الإضافي؟</summary><p>وفق المادة 107 بصيغتها المعدلة بالمرسوم م/44: أجر ساعة العمل الإضافي يساوي أجر الساعة الفعلي (أجرك الفعلي كاملاً مقسوماً على 240) مضافاً إليه 50% من أجر ساعة الأجر الأساسي — فإذا لم تكن لديك بدلات، كان أجر الساعة الإضافية أجر ساعتك مرة ونصفاً تماماً. <a href="/calculators/overtime/">احسب أجر إضافتك</a></p></details><details class="faq"><summary>كيف أتأكد أن تسوية نهاية خدمتي من صاحب العمل صحيحة؟</summary><p>قارن كل بند في التسوية (المكافأة، رصيد الإجازات، مهلة الإشعار، أي تعويض) بالحساب النظامي على نفس الأجر والمدة؛ كل فرق إما له سبب نظامي موثق أو هو خطأ يستحق المراجعة. أداة «راجع تسويتك» تقارن لك بنداً ببند وتشخّص الفروق. <a href="/calculators/settlement-review/">راجع تسويتك بنداً ببند</a></p></details><details class="faq"><summary>ما الفرق بين نظام التأمينات القديم والجديد؟</summary><p>يختلف النظامان في سن التقاعد، ومدد الاشتراك اللازمة، ونسب الاشتراك المتدرجة، وطريقة حساب المعاش، وتوجد فئة انتقالية تجمع قواعد من النظامين بحسب تاريخ الالتحاق ومدة الاشتراك. <a href="/guides/gosi-two-systems/">اقرأ شرح النظامين</a></p></details>
 <h2>اسأل مستحقاتي</h2>
 <p>اكتب سؤالك وسنراجعه بالمصادر الرسمية. الأسئلة العامة المفيدة لغيرك تُنشر إجابتها هنا دون أي بيانات شخصية؛ والرد الشخصي يكون على بريدك إن تركته. لحالتك الخاصة المعقدة، المرجع الملزم هو الجهات الرسمية والمحكمة العمالية.</p>
-<!-- يُفعَّل الإرسال فور إعداد بريد الدومين contact@mustahqaty.com -->
-<form method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<form class="mq-form" data-kind="question" method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<input type="hidden" name="_subject" value="سؤال جديد — مستحقاتي">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mustahqaty.com/questions/?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="grid">
 <div><label>موضوع السؤال</label><select name="type">
 <option>سؤال عن نهاية الخدمة</option><option>سؤال عن التقاعد والتأمينات</option><option>سؤال عن الإقامة والمرافقين</option><option>سؤال عن الرواتب والأجور</option><option>سؤال آخر</option></select></div>
-<div><label>الصفحة أو الحاسبة المعنية (إن وجدت)</label><input type="text" name="page"></div>
-<div><label>بريدك (اختياري — للرد عليك)</label><input type="email" name="email"></div>
+<div><label>الصفحة أو الحاسبة المعنية (إن وجدت)</label><input type="text" name="page" dir="auto"></div>
+<div><label>بريدك (اختياري — للرد عليك)</label><input type="email" name="email" dir="ltr" autocomplete="email"></div>
 </div>
-<div><label>سؤالك</label><textarea name="details" rows="6" required></textarea></div>
+<div><label>سؤالك</label><textarea name="details" rows="6" required dir="auto"></textarea></div>
 <button class="calc" type="submit">أرسل سؤالك</button>
+<p class="mq-form-status" role="status" aria-live="polite"></p>
 </form>
 </section></div><footer><div class="wrap">
 <p><strong>مستحقاتي</strong> — المرجع السعودي لحساب مستحقات العمل والرواتب</p>
@@ -470,4 +489,58 @@ function downloadReminder() {
 <p class="small"><a href="/questions/">أسئلة وأجوبة</a> · <a href="/conformance/">اختبار المطابقة</a> · <a href="/updates/">سجل التغييرات وتحديثات النظام</a> · <a href="/suggest/">اقترح تطويراً أو أكمل معلومة ناقصة</a> · <a href="/privacy/">سياسة الخصوصية</a></p>
 <p class="small">تواصل معنا: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
 <p class="small">آخر مراجعة نظامية: ديسمبر 2026</p>
-</div><div class="watermark">مستحقاتي</div></footer></body></html>
+</div><div class="watermark">مستحقاتي</div></footer><script>
+(function(){
+var T = {"sending": "جارٍ الإرسال…", "ok_suggest": "وصلنا اقتراحك، شكراً لك. سنراجعه بالمصادر الرسمية، وكل اقتراح مقبول يُنفَّذ ويُسجَّل في سجل التغييرات العلني.", "ok_question": "وصلنا سؤالك، شكراً لك. سنراجعه بالمصادر الرسمية، والرد الشخصي يكون على بريدك إن تركته.", "err": "تعذّر الإرسال الآن. حاول مرة أخرى، أو أرسل رسالتك مباشرة إلى بريدنا:", "mail": "إرسال بالبريد"};
+document.querySelectorAll('form.mq-form').forEach(function(form){
+  var btn = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.mq-form-status');
+  function show(kind, text, mailHref){
+    status.className = 'mq-form-status show ' + kind;
+    status.textContent = text;
+    if (mailHref) {
+      status.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.href = mailHref; a.textContent = T.mail;
+      status.appendChild(a);
+    }
+    status.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    if (data.email) data._replyto = data.email;
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    status.className = 'mq-form-status'; status.textContent = '';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 90000) : null;
+    fetch('https://formsubmit.co/ajax/contact@mustahqaty.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      if (res && (res.success === true || res.success === 'true')) {
+        form.reset();
+        show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+      } else { throw new Error((res && res.message) || 'send failed'); }
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      var body = [data.type || '', data.page || '', data.details || '', data.email || ''].join('\n');
+      show('err', T.err, 'mailto:contact@mustahqaty.com?subject=' +
+        encodeURIComponent(data._subject || 'Mustahaqaty') +
+        '&body=' + encodeURIComponent(body));
+    });
+  });
+});
+})();
+</script></body></html>

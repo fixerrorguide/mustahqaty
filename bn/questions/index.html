@@ -268,6 +268,20 @@ button.calc:active{transform:translateY(0)}
 .cta{transition:background .15s ease,transform .15s ease}
 .cta:hover{background:var(--green-dark);transform:translateY(-1px)}
 input,select,textarea{min-height:48px;font-size:16px}
+html[dir="rtl"] input[type="date"]{direction:ltr;text-align:right}
+/* Form-field direction (2026-12-18): typed text follows its own script
+   (dir=auto in markup + plaintext bidi), while email/URL/date fields are
+   always LTR so their segments never render reversed on RTL pages. */
+input,textarea{unicode-bidi:plaintext;text-align:start}
+input[type="email"],input[type="url"],input[type="tel"],input[type="number"]{direction:ltr;text-align:start}
+.mq-form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;line-height:1.7}
+.mq-form-status.show{display:block}
+.mq-form-status.ok{background:#e7f4ec;border:1.5px solid var(--green);color:var(--green-dark)}
+.mq-form-status.err{background:#fdecec;border:1.5px solid #c0392b;color:#7b1d12}
+.mq-form-status a{color:inherit;text-decoration:underline}
+button.calc[disabled]{opacity:.65;cursor:wait;transform:none}
+html[data-theme="dark"] .mq-form-status.ok{background:#0f2417;color:#8fd79f}
+html[data-theme="dark"] .mq-form-status.err{background:#2a1210;color:#f0a49a}
 details.faq{transition:border-color .18s ease,box-shadow .18s ease}
 details.faq:hover{border-color:#d9c98f;box-shadow:0 8px 22px rgba(8,40,22,.08)}
 html[data-theme="dark"] details.faq:hover{border-color:#6b5a1e}
@@ -451,16 +465,21 @@ function downloadReminder() {
 <details class="faq"><summary>সৌদি আরবে শেষ-পরিষেবা পুরস্কার কীভাবে হিসাব করব?</summary><p>এটি ধারা 84 অনুযায়ী আপনার শেষ প্রকৃত মজুরির ভিত্তিতে হিসাব করা হয়: প্রথম পাঁচ বছরের প্রতিটি বছরের জন্য অর্ধ মাসের মজুরি, এবং তার পরের প্রতিটি বছরের জন্য পূর্ণ এক মাসের মজুরি, এবং বছরের অংশগুলোর জন্য আনুপাতিক হারে প্রাপ্যতা। আপনার বেতন ও চাকরির মেয়াদ লিখুন এবং আপনি ধারা ধরে ধরে অঙ্কটি পাবেন। <a href="/bn/calculators/end-of-service/">এখনই আপনার পুরস্কার হিসাব করুন</a></p></details><details class="faq"><summary>পদত্যাগে শেষ-পরিষেবা পুরস্কার কত?</summary><p>ধারা 85-এর হার পদত্যাগে প্রযোজ্য হয় চুক্তির ধরন যাই হোক না কেন — নির্দিষ্ট মেয়াদ বা অনির্দিষ্ট মেয়াদ — মানবসম্পদ ও সামাজিক উন্নয়ন মন্ত্রণালয়ের ক্যালকুলেটর যে মান অনুসরণ করে: দুই বছর পূর্ণ হওয়ার আগে কোনো পুরস্কার নেই, তারপর দুই থেকে পাঁচ বছর এক-তৃতীয়াংশ, পাঁচ থেকে দশ বছর দুই-তৃতীয়াংশ, এবং দশ বছর বা তার বেশি হলে পূর্ণ পুরস্কার। এমন ক্ষেত্রও আছে যেখানে পদত্যাগ সত্ত্বেও ধারা 87 অনুযায়ী পূর্ণ পুরস্কার দেওয়া হয়। <a href="/bn/calculators/end-of-service/">পদত্যাগের হার দিয়ে ক্যালকুলেটরটি চেষ্টা করুন</a></p></details><details class="faq"><summary>সোশ্যাল ইনস্যুরেন্সের কাটার পর আমার নিট বেতন কীভাবে হিসাব করব?</summary><p>সৌদি কর্মী থেকে 9.75% কাটা হয় (9% পেনশন এবং 0.75% SANED), এবং নতুন পদ্ধতিতে পেনশনের হার ধীরে ধীরে বেড়ে জুলাই 2028-এর মধ্যে 11% হয়, আর অ-সৌদির কোনো কাটা হয় না। নিট হলো অবদান ও অন্য কোনো কাটা বাদ দেওয়ার পর মোট। <a href="/bn/calculators/net-salary/">আপনার নিট বেতন হিসাব করুন</a></p></details><details class="faq"><summary>ইকামা ও নির্ভরশীলদের নবায়ন ফি কত?</summary><p>নির্ভরশীলদের উপর প্রবাসী লেভি প্রত্যেক নির্ভরশীলের জন্য মাসে 400 SAR, পুরো ইকামার মেয়াদের জন্য অগ্রিম আদায় করা হয়, সাথে ইকামা ফি এবং প্রতিষ্ঠানে সৌদিদের অনুপাত অনুযায়ী কর্মীর নিজের উপর প্রবাসী লেভি। ধারাসহ সম্পূর্ণ বিল ক্যালকুলেটরে দেখা যায়। <a href="/bn/calculators/iqama/">আপনার ইকামার বিল হিসাব করুন</a></p></details><details class="faq"><summary>আমি কখন অবসর পেনশনের যোগ্য হব, এবং এটি কীভাবে হিসাব করা হয়?</summary><p>প্রাপ্যতা ও হিসাব পুরনো ও নতুন সোশ্যাল ইনস্যুরেন্স পদ্ধতি এবং ক্রান্তিকালীন শ্রেণির মধ্যে ভিন্ন: হিসাবের স্তম্ভগুলো হলো অবসরের বয়স, অবদানের মেয়াদ এবং গড় অবদানযোগ্য মজুরি, এবং পেনশনের ন্যূনতম ও সর্বোচ্চ সীমা আছে। আপনার পদ্ধতি, মেয়াদ ও বেতন বেছে নিন এবং আপনি শর্তসহ অনুমান দেখতে পাবেন। <a href="/bn/calculators/retirement/">আপনার পেনশন অনুমান করুন</a></p></details><details class="faq"><summary>ওভারটাইমের মজুরি কীভাবে হিসাব করা হয়?</summary><p>রয়্যাল ডিক্রি নং M/44 দ্বারা সংশোধিত ধারা 107 অনুযায়ী: ওভারটাইম ঘণ্টা-মজুরি আপনার প্রকৃত ঘণ্টা-মজুরির সমান (আপনার পূর্ণ প্রকৃত মজুরি 240 দিয়ে ভাগ করে) সাথে মূল ঘণ্টা-মজুরির 50% যোগ করে — তাই আপনার কোনো ভাতা না থাকলে, আপনার ওভারটাইম ঘণ্টা-মজুরি আপনার ঘণ্টা-মজুরির ঠিক দেড় গুণ হয়। <a href="/bn/calculators/overtime/">আপনার ওভারটাইমের মজুরি হিসাব করুন</a></p></details><details class="faq"><summary>নিয়োগকর্তার দেওয়া আমার শেষ-পরিষেবা নিষ্পত্তি সঠিক কিনা কীভাবে নিশ্চিত হব?</summary><p>নিষ্পত্তির প্রতিটি ধারা (পুরস্কার, ছুটির ব্যালান্স, নোটিশের মেয়াদ, যেকোনো ক্ষতিপূরণ) একই মজুরি ও চাকরির মেয়াদে আইনগত হিসাবের সাথে তুলনা করুন; প্রতিটি পার্থক্যের হয় নথিভুক্ত আইনগত কারণ আছে অথবা এটি পর্যালোচনার যোগ্য ভুল। “আপনার নিষ্পত্তি পর্যালোচনা করুন” টুলটি ধারা ধরে ধরে তুলনা করে এবং পার্থক্যগুলো নির্ণয় করে। <a href="/bn/calculators/settlement-review/">আপনার নিষ্পত্তি ধারা ধরে ধরে পর্যালোচনা করুন</a></p></details><details class="faq"><summary>পুরনো ও নতুন সোশ্যাল ইনস্যুরেন্স পদ্ধতির মধ্যে পার্থক্য কী?</summary><p>দুটি পদ্ধতি অবসরের বয়স, প্রয়োজনীয় অবদানের মেয়াদ, ক্রমবর্ধমান অবদানের হার এবং পেনশন হিসাবের পদ্ধতিতে ভিন্ন, এবং যোগদানের তারিখ ও অবদানের মেয়াদ অনুযায়ী উভয় পদ্ধতির নিয়ম একত্রিত করে এমন একটি ক্রান্তিকালীন শ্রেণি রয়েছে। <a href="/bn/guides/gosi-two-systems/">দুটি পদ্ধতির ব্যাখ্যা পড়ুন</a></p></details>
 <h2>মুস্তাহাকাতিকে জিজ্ঞাসা করুন</h2>
 <p>আপনার প্রশ্ন লিখুন এবং আমরা আনুষ্ঠানিক উৎসের বিপরীতে তা পর্যালোচনা করব। অন্যদের সাহায্য করে এমন সাধারণ প্রশ্নের উত্তর কোনো ব্যক্তিগত তথ্য ছাড়াই এখানে প্রকাশ করা হয়; ব্যক্তিগত উত্তর আপনার ইমেইলে যাবে যদি আপনি তা রেখে যান। আপনার নিজের জটিল ক্ষেত্রের জন্য, বাধ্যতামূলক রেফারেন্স হলো আনুষ্ঠানিক কর্তৃপক্ষ এবং শ্রম আদালত।</p>
-<!-- يُفعَّل الإرسال فور إعداد بريد الدومين contact@mustahqaty.com -->
-<form method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<form class="mq-form" data-kind="question" method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<input type="hidden" name="_subject" value="سؤال جديد — মুস্তাহাকাতি">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mustahqaty.com/bn/questions/?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="grid">
 <div><label>প্রশ্নের বিষয়</label><select name="type">
 <option>শেষ-পরিষেবা সম্পর্কে একটি প্রশ্ন</option><option>অবসর ও সোশ্যাল ইনস্যুরেন্স সম্পর্কে একটি প্রশ্ন</option><option>ইকামা ও নির্ভরশীলদের সম্পর্কে একটি প্রশ্ন</option><option>বেতন ও মজুরি সম্পর্কে একটি প্রশ্ন</option><option>আরেকটি প্রশ্ন</option></select></div>
-<div><label>সংশ্লিষ্ট পৃষ্ঠা বা ক্যালকুলেটর (যদি থাকে)</label><input type="text" name="page"></div>
-<div><label>আপনার ইমেইল (ঐচ্ছিক — আপনাকে উত্তর দেওয়ার জন্য)</label><input type="email" name="email"></div>
+<div><label>সংশ্লিষ্ট পৃষ্ঠা বা ক্যালকুলেটর (যদি থাকে)</label><input type="text" name="page" dir="auto"></div>
+<div><label>আপনার ইমেইল (ঐচ্ছিক — আপনাকে উত্তর দেওয়ার জন্য)</label><input type="email" name="email" dir="ltr" autocomplete="email"></div>
 </div>
-<div><label>আপনার প্রশ্ন</label><textarea name="details" rows="6" required></textarea></div>
+<div><label>আপনার প্রশ্ন</label><textarea name="details" rows="6" required dir="auto"></textarea></div>
 <button class="calc" type="submit">আপনার প্রশ্ন পাঠান</button>
+<p class="mq-form-status" role="status" aria-live="polite"></p>
 </form>
 </section></div><footer><div class="wrap">
 <p><strong>মুস্তাহাকাতি</strong> — কর্ম প্রাপ্য ও বেতন হিসাবের সৌদি রেফারেন্স</p>
@@ -470,4 +489,58 @@ function downloadReminder() {
 <p class="small"><a href="/bn/questions/">প্রশ্ন ও উত্তর</a> · <a href="/bn/conformance/">সামঞ্জস্য পরীক্ষা</a> · <a href="/bn/updates/">পরিবর্তনের লগ ও পদ্ধতির আপডেট</a> · <a href="/bn/suggest/">উন্নতির প্রস্তাব দিন বা অনুপস্থিত বিবরণ সম্পূর্ণ করুন</a> · <a href="/bn/privacy/">গোপনীয়তা নীতি</a></p>
 <p class="small">আমাদের সাথে যোগাযোগ করুন: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
 <p class="small">সর্বশেষ নিয়ন্ত্রক পর্যালোচনা: ডিসেম্বর 2026</p>
-</div><div class="watermark">মুস্তাহাকাতি</div></footer></body></html>
+</div><div class="watermark">মুস্তাহাকাতি</div></footer><script>
+(function(){
+var T = {"sending": "পাঠানো হচ্ছে…", "ok_suggest": "আপনার পরামর্শ আমাদের কাছে পৌঁছেছে, ধন্যবাদ। আমরা সরকারি সূত্র দিয়ে এটি যাচাই করব; গৃহীত প্রতিটি পরামর্শ বাস্তবায়ন করে প্রকাশ্য পরিবর্তনের লগে লিপিবদ্ধ করা হয়।", "ok_question": "আপনার প্রশ্ন আমাদের কাছে পৌঁছেছে, ধন্যবাদ। আমরা সরকারি সূত্র দিয়ে এটি যাচাই করব; ব্যক্তিগত উত্তর আপনার ইমেইলে যাবে যদি দিয়ে থাকেন।", "err": "এই মুহূর্তে পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা সরাসরি আমাদের ইমেইল করুন:", "mail": "ইমেইলে পাঠান"};
+document.querySelectorAll('form.mq-form').forEach(function(form){
+  var btn = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.mq-form-status');
+  function show(kind, text, mailHref){
+    status.className = 'mq-form-status show ' + kind;
+    status.textContent = text;
+    if (mailHref) {
+      status.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.href = mailHref; a.textContent = T.mail;
+      status.appendChild(a);
+    }
+    status.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    if (data.email) data._replyto = data.email;
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    status.className = 'mq-form-status'; status.textContent = '';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 90000) : null;
+    fetch('https://formsubmit.co/ajax/contact@mustahqaty.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      if (res && (res.success === true || res.success === 'true')) {
+        form.reset();
+        show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+      } else { throw new Error((res && res.message) || 'send failed'); }
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      var body = [data.type || '', data.page || '', data.details || '', data.email || ''].join('\n');
+      show('err', T.err, 'mailto:contact@mustahqaty.com?subject=' +
+        encodeURIComponent(data._subject || 'Mustahaqaty') +
+        '&body=' + encodeURIComponent(body));
+    });
+  });
+});
+})();
+</script></body></html>

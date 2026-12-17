@@ -268,6 +268,20 @@ button.calc:active{transform:translateY(0)}
 .cta{transition:background .15s ease,transform .15s ease}
 .cta:hover{background:var(--green-dark);transform:translateY(-1px)}
 input,select,textarea{min-height:48px;font-size:16px}
+html[dir="rtl"] input[type="date"]{direction:ltr;text-align:right}
+/* Form-field direction (2026-12-18): typed text follows its own script
+   (dir=auto in markup + plaintext bidi), while email/URL/date fields are
+   always LTR so their segments never render reversed on RTL pages. */
+input,textarea{unicode-bidi:plaintext;text-align:start}
+input[type="email"],input[type="url"],input[type="tel"],input[type="number"]{direction:ltr;text-align:start}
+.mq-form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;line-height:1.7}
+.mq-form-status.show{display:block}
+.mq-form-status.ok{background:#e7f4ec;border:1.5px solid var(--green);color:var(--green-dark)}
+.mq-form-status.err{background:#fdecec;border:1.5px solid #c0392b;color:#7b1d12}
+.mq-form-status a{color:inherit;text-decoration:underline}
+button.calc[disabled]{opacity:.65;cursor:wait;transform:none}
+html[data-theme="dark"] .mq-form-status.ok{background:#0f2417;color:#8fd79f}
+html[data-theme="dark"] .mq-form-status.err{background:#2a1210;color:#f0a49a}
 details.faq{transition:border-color .18s ease,box-shadow .18s ease}
 details.faq:hover{border-color:#d9c98f;box-shadow:0 8px 22px rgba(8,40,22,.08)}
 html[data-theme="dark"] details.faq:hover{border-color:#6b5a1e}
@@ -447,16 +461,21 @@ function downloadReminder() {
 <div class="wrap"><section class="block">
 <h1>ترقی تجویز کریں یا نامکمل معلومات مکمل کریں</h1>
 <p>ہر قبول شدہ تجویز پر عمل کیا جاتا ہے اور اسے عوامی تبدیلیوں کے ریکارڈ میں درج کیا جاتا ہے۔ ہمیں بتائیں کہ کیا کمی ہے یا آپ کو کیا غلط لگتا ہے اور ہم اس کا سرکاری ذرائع سے جائزہ لیں گے۔</p>
-<!-- يُفعَّل الإرسال فور إعداد بريد الدومين contact@mustahqaty.com -->
-<form method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<form class="mq-form" data-kind="suggest" method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<input type="hidden" name="_subject" value="اقتراح جديد — مستحقاتی">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mustahqaty.com/ur/suggest/?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="grid">
 <div><label>تجویز کی قسم</label><select name="type">
 <option>ٹول کی بہتری</option><option>نامکمل معلومات</option><option>عدد یا آرٹیکل کی تصحیح</option><option>تنخواہوں کے ڈیٹا کے لیے پیشہ</option><option>دیگر</option></select></div>
-<div><label>متعلقہ صفحہ (اگر ہو)</label><input type="text" name="page"></div>
-<div><label>آپ کا ای میل (اختیاری — آپ کو جواب دینے کے لیے)</label><input type="email" name="email"></div>
+<div><label>متعلقہ صفحہ (اگر ہو)</label><input type="text" name="page" dir="auto"></div>
+<div><label>آپ کا ای میل (اختیاری — آپ کو جواب دینے کے لیے)</label><input type="email" name="email" dir="ltr" autocomplete="email"></div>
 </div>
-<div><label>تفصیلات</label><textarea name="details" rows="6" required></textarea></div>
+<div><label>تفصیلات</label><textarea name="details" rows="6" required dir="auto"></textarea></div>
 <button class="calc" type="submit">تجویز بھیجیں</button>
+<p class="mq-form-status" role="status" aria-live="polite"></p>
 </form>
 </section></div><footer><div class="wrap">
 <p><strong>مستحقاتی</strong> — ملازمت کے واجبات اور تنخواہوں کے حساب کا سعودی مرجع</p>
@@ -466,4 +485,58 @@ function downloadReminder() {
 <p class="small"><a href="/ur/questions/">سوالات و جوابات</a> · <a href="/ur/conformance/">مطابقت کی جانچ</a> · <a href="/ur/updates/">تبدیلیوں کا ریکارڈ اور نظام کی اپڈیٹس</a> · <a href="/ur/suggest/">ترقی تجویز کریں یا نامکمل معلومات مکمل کریں</a> · <a href="/ur/privacy/">پرائیویسی پالیسی</a></p>
 <p class="small">ہم سے رابطہ کریں: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
 <p class="small">آخری قانونی جائزہ: دسمبر 2026</p>
-</div><div class="watermark">مستحقاتی</div></footer></body></html>
+</div><div class="watermark">مستحقاتی</div></footer><script>
+(function(){
+var T = {"sending": "بھیجا جا رہا ہے…", "ok_suggest": "آپ کی تجویز ہم تک پہنچ گئی، شکریہ۔ ہم اسے سرکاری مصادر سے جانچیں گے، اور ہر منظور شدہ تجویز پر عمل کر کے اسے عوامی تبدیلیوں کے ریکارڈ میں درج کیا جاتا ہے۔", "ok_question": "آپ کا سوال ہم تک پہنچ گیا، شکریہ۔ ہم اسے سرکاری مصادر سے جانچیں گے، اور ذاتی جواب آپ کے ای میل پر بھیجا جائے گا اگر آپ نے دیا ہو۔", "err": "اس وقت بھیجنا ممکن نہ ہوا۔ دوبارہ کوشش کریں، یا ہمیں براہ راست ای میل کریں:", "mail": "ای میل سے بھیجیں"};
+document.querySelectorAll('form.mq-form').forEach(function(form){
+  var btn = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.mq-form-status');
+  function show(kind, text, mailHref){
+    status.className = 'mq-form-status show ' + kind;
+    status.textContent = text;
+    if (mailHref) {
+      status.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.href = mailHref; a.textContent = T.mail;
+      status.appendChild(a);
+    }
+    status.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    if (data.email) data._replyto = data.email;
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    status.className = 'mq-form-status'; status.textContent = '';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 90000) : null;
+    fetch('https://formsubmit.co/ajax/contact@mustahqaty.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      if (res && (res.success === true || res.success === 'true')) {
+        form.reset();
+        show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+      } else { throw new Error((res && res.message) || 'send failed'); }
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      var body = [data.type || '', data.page || '', data.details || '', data.email || ''].join('\n');
+      show('err', T.err, 'mailto:contact@mustahqaty.com?subject=' +
+        encodeURIComponent(data._subject || 'Mustahaqaty') +
+        '&body=' + encodeURIComponent(body));
+    });
+  });
+});
+})();
+</script></body></html>

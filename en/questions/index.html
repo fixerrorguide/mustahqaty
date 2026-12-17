@@ -268,6 +268,20 @@ button.calc:active{transform:translateY(0)}
 .cta{transition:background .15s ease,transform .15s ease}
 .cta:hover{background:var(--green-dark);transform:translateY(-1px)}
 input,select,textarea{min-height:48px;font-size:16px}
+html[dir="rtl"] input[type="date"]{direction:ltr;text-align:right}
+/* Form-field direction (2026-12-18): typed text follows its own script
+   (dir=auto in markup + plaintext bidi), while email/URL/date fields are
+   always LTR so their segments never render reversed on RTL pages. */
+input,textarea{unicode-bidi:plaintext;text-align:start}
+input[type="email"],input[type="url"],input[type="tel"],input[type="number"]{direction:ltr;text-align:start}
+.mq-form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;line-height:1.7}
+.mq-form-status.show{display:block}
+.mq-form-status.ok{background:#e7f4ec;border:1.5px solid var(--green);color:var(--green-dark)}
+.mq-form-status.err{background:#fdecec;border:1.5px solid #c0392b;color:#7b1d12}
+.mq-form-status a{color:inherit;text-decoration:underline}
+button.calc[disabled]{opacity:.65;cursor:wait;transform:none}
+html[data-theme="dark"] .mq-form-status.ok{background:#0f2417;color:#8fd79f}
+html[data-theme="dark"] .mq-form-status.err{background:#2a1210;color:#f0a49a}
 details.faq{transition:border-color .18s ease,box-shadow .18s ease}
 details.faq:hover{border-color:#d9c98f;box-shadow:0 8px 22px rgba(8,40,22,.08)}
 html[data-theme="dark"] details.faq:hover{border-color:#6b5a1e}
@@ -451,16 +465,21 @@ function downloadReminder() {
 <details class="faq"><summary>How do I calculate the End-of-Service Award in Saudi Arabia?</summary><p>It is calculated on your last Actual Wage under Article 84: half a month’s wage for each of the first five years, and a full month’s wage for each additional year, with parts of a year counted proportionally. Enter your salary and length of service and you will get the figure item by item. <a href="/en/calculators/end-of-service/">Calculate your award now</a></p></details><details class="faq"><summary>What is the End-of-Service Award on resignation?</summary><p>The Article 85 rates apply to resignation whatever the contract type — fixed-term or indefinite-term — the same standard used by the Ministry of Human Resources and Social Development’s calculator: no award before completing two years, then one-third from two to five years, two-thirds from five to ten years, and the full award at ten years or more. There are also cases where the full award is paid despite resignation, under Article 87. <a href="/en/calculators/end-of-service/">Try the calculator with the resignation rates</a></p></details><details class="faq"><summary>How do I calculate my net salary after Social Insurance deductions?</summary><p>A Saudi employee has 9.75% deducted (9% pension and 0.75% SANED), and the pension rate rises gradually under the new system to 11% by July 2028, while a non-Saudi has no deduction. The net is the gross after deducting the contribution and any other deductions. <a href="/en/calculators/net-salary/">Calculate your net salary</a></p></details><details class="faq"><summary>What are the Iqama and dependents renewal fees?</summary><p>The Expat Levy on dependents is SAR 400 per month for each dependent, collected in advance for the full Iqama period, plus the Iqama fees and the Expat Levy on the worker himself according to the proportion of Saudis in the establishment. The full itemised bill appears in the calculator. <a href="/en/calculators/iqama/">Calculate your Iqama bill</a></p></details><details class="faq"><summary>When do I qualify for a retirement pension, and how is it calculated?</summary><p>Entitlement and calculation differ between the old and new Social Insurance systems and the transitional category: the pillars of the calculation are the retirement age, the contribution period and the average contributory wage, and the pension has minimum and maximum limits. Select your system, period and salary and you will see the estimate with its conditions. <a href="/en/calculators/retirement/">Estimate your pension</a></p></details><details class="faq"><summary>How is overtime pay calculated?</summary><p>Under Article 107 as amended by Royal Decree No. M/44: the overtime hourly wage equals your actual hourly wage (your full Actual Wage divided by 240) plus 50% of your basic hourly wage — so if you have no allowances, your overtime hourly wage is exactly one and a half times your hourly wage. <a href="/en/calculators/overtime/">Calculate your overtime wage</a></p></details><details class="faq"><summary>How can I make sure my employer’s end-of-service settlement is correct?</summary><p>Compare every item in the settlement (the award, leave balance, notice period, any compensation) with the statutory calculation on the same wage and service length; every difference either has a documented statutory reason or is an error worth reviewing. The ’Review Your Settlement’ tool compares item by item and diagnoses the differences. <a href="/en/calculators/settlement-review/">Review your settlement item by item</a></p></details><details class="faq"><summary>What is the difference between the old and new Social Insurance systems?</summary><p>The two systems differ in retirement age, the required contribution periods, the graduated contribution rates and the method of calculating the pension, and there is a transitional category combining rules from both systems according to the joining date and contribution period. <a href="/en/guides/gosi-two-systems/">Read the explanation of the two systems</a></p></details>
 <h2>Ask Mustahaqaty</h2>
 <p>Write your question and we will review it against the official sources. Answers to general questions that help others are published here with no personal data; a personal reply goes to your email if you leave one. For your own complex case, the binding reference is the official authorities and the Labour Court.</p>
-<!-- يُفعَّل الإرسال فور إعداد بريد الدومين contact@mustahqaty.com -->
-<form method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<form class="mq-form" data-kind="question" method="POST" action="https://formsubmit.co/contact@mustahqaty.com">
+<input type="hidden" name="_subject" value="سؤال جديد — Mustahaqaty">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mustahqaty.com/en/questions/?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="grid">
 <div><label>Question subject</label><select name="type">
 <option>A question about end of service</option><option>A question about retirement and Social Insurance</option><option>A question about Iqama and dependents</option><option>A question about salaries and wages</option><option>Another question</option></select></div>
-<div><label>The page or calculator concerned (if any)</label><input type="text" name="page"></div>
-<div><label>Your email (optional — to reply to you)</label><input type="email" name="email"></div>
+<div><label>The page or calculator concerned (if any)</label><input type="text" name="page" dir="auto"></div>
+<div><label>Your email (optional — to reply to you)</label><input type="email" name="email" dir="ltr" autocomplete="email"></div>
 </div>
-<div><label>Your question</label><textarea name="details" rows="6" required></textarea></div>
+<div><label>Your question</label><textarea name="details" rows="6" required dir="auto"></textarea></div>
 <button class="calc" type="submit">Send your question</button>
+<p class="mq-form-status" role="status" aria-live="polite"></p>
 </form>
 </section></div><footer><div class="wrap">
 <p><strong>Mustahaqaty</strong> — The Saudi reference for calculating work entitlements and salaries</p>
@@ -470,4 +489,58 @@ function downloadReminder() {
 <p class="small"><a href="/en/questions/">Questions and Answers</a> · <a href="/en/conformance/">Conformance Test</a> · <a href="/en/updates/">Change log and system updates</a> · <a href="/en/suggest/">Suggest an improvement or complete a missing detail</a> · <a href="/en/privacy/">Privacy policy</a></p>
 <p class="small">Contact us: <a href="mailto:contact@mustahqaty.com">contact@mustahqaty.com</a></p>
 <p class="small">Last regulatory review: December 2026</p>
-</div><div class="watermark">Mustahaqaty</div></footer></body></html>
+</div><div class="watermark">Mustahaqaty</div></footer><script>
+(function(){
+var T = {"sending": "Sending…", "ok_suggest": "Your suggestion has reached us, thank you. We will review it against the official sources; every accepted suggestion is implemented and recorded in the public change log.", "ok_question": "Your question has reached us, thank you. We will review it against the official sources; a personal reply goes to your email if you left one.", "err": "Sending failed just now. Please try again, or email us directly:", "mail": "Send by email"};
+document.querySelectorAll('form.mq-form').forEach(function(form){
+  var btn = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.mq-form-status');
+  function show(kind, text, mailHref){
+    status.className = 'mq-form-status show ' + kind;
+    status.textContent = text;
+    if (mailHref) {
+      status.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.href = mailHref; a.textContent = T.mail;
+      status.appendChild(a);
+    }
+    status.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    if (data.email) data._replyto = data.email;
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    status.className = 'mq-form-status'; status.textContent = '';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 90000) : null;
+    fetch('https://formsubmit.co/ajax/contact@mustahqaty.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      if (res && (res.success === true || res.success === 'true')) {
+        form.reset();
+        show('ok', form.dataset.kind === 'question' ? T.ok_question : T.ok_suggest);
+      } else { throw new Error((res && res.message) || 'send failed'); }
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      btn.disabled = false; btn.textContent = label;
+      var body = [data.type || '', data.page || '', data.details || '', data.email || ''].join('\n');
+      show('err', T.err, 'mailto:contact@mustahqaty.com?subject=' +
+        encodeURIComponent(data._subject || 'Mustahaqaty') +
+        '&body=' + encodeURIComponent(body));
+    });
+  });
+});
+})();
+</script></body></html>
